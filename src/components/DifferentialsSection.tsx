@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Brain, Wrench, Truck, Cpu, HeadphonesIcon } from "lucide-react";
+import SectionWrapper from "./SectionWrapper";
 
 const differentials = [
   { icon: Brain, title: "Consultoria técnica especializada", desc: "Especialistas que entendem seu fluxo de trabalho e recomendam a configuração ideal." },
@@ -10,7 +11,7 @@ const differentials = [
 ];
 
 const DifferentialsSection = () => (
-  <section id="diferenciais" className="py-24 bg-background">
+  <SectionWrapper number="02" id="diferenciais" className="py-24 bg-background">
     <div className="container mx-auto px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -31,6 +32,7 @@ const DifferentialsSection = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
+            whileHover={{ y: -8, transition: { duration: 0.3 } }}
             className="text-center p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all group"
           >
             <div className="inline-flex p-4 rounded-xl gradient-bg mb-5 group-hover:glow-orange transition-shadow">
@@ -42,7 +44,7 @@ const DifferentialsSection = () => (
         ))}
       </div>
     </div>
-  </section>
+  </SectionWrapper>
 );
 
 export default DifferentialsSection;
