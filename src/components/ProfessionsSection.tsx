@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
+import { useParallax } from "@/hooks/useParallax";
 import pcWhite from "@/assets/pc-white.jpg";
 import pcRed from "@/assets/pc-red.jpg";
 import pcBlue from "@/assets/pc-blue.jpg";
 import pcOrange from "@/assets/pc-orange.jpg";
 import heroPC from "@/assets/hero-pc.jpg";
+import SectionWrapper from "./SectionWrapper";
 
 const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre workstations para ";
 
@@ -15,8 +17,48 @@ const professions = [
   { title: "Inteligência Artificial", desc: "Treinamento de modelos com GPUs profissionais de alto desempenho.", img: heroPC, color: "from-cyan-500/20" },
 ];
 
+const ProfessionCard = ({ prof, index }: { prof: typeof professions[0]; index: number }) => {
+  const { ref, y, scale } = useParallax(20);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ y, scale }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      className="group bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:glow-orange"
+    >
+      <div className="aspect-[4/3] overflow-hidden relative">
+        <motion.img
+          src={prof.img}
+          alt={`Workstation para ${prof.title}`}
+          className="w-full h-full object-cover"
+          loading="lazy"
+          whileHover={{ scale: 1.08 }}
+          transition={{ duration: 0.6 }}
+        />
+        <div className={`absolute inset-0 bg-gradient-to-t ${prof.color} to-transparent`} />
+      </div>
+      <div className="p-5">
+        <h3 className="font-heading font-semibold text-lg mb-2 text-foreground">{prof.title}</h3>
+        <p className="text-sm text-muted-foreground mb-4">{prof.desc}</p>
+        <a
+          href={`${WHATSAPP_URL}${prof.title}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold gradient-text hover:opacity-80 transition-opacity"
+        >
+          Ver solução →
+        </a>
+      </div>
+    </motion.div>
+  );
+};
+
 const ProfessionsSection = () => (
-  <section id="profissoes" className="py-24 bg-surface-2">
+  <SectionWrapper number="01" id="profissoes" className="py-24 bg-surface-2">
     <div className="container mx-auto px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -34,40 +76,11 @@ const ProfessionsSection = () => (
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {professions.map((prof, i) => (
-          <motion.div
-            key={prof.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="group bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:glow-orange"
-          >
-            <div className="aspect-[4/3] overflow-hidden relative">
-              <img
-                src={prof.img}
-                alt={`Workstation para ${prof.title}`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-              <div className={`absolute inset-0 bg-gradient-to-t ${prof.color} to-transparent`} />
-            </div>
-            <div className="p-5">
-              <h3 className="font-heading font-semibold text-lg mb-2 text-foreground">{prof.title}</h3>
-              <p className="text-sm text-muted-foreground mb-4">{prof.desc}</p>
-              <a
-                href={`${WHATSAPP_URL}${prof.title}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold gradient-text hover:opacity-80 transition-opacity"
-              >
-                Ver solução →
-              </a>
-            </div>
-          </motion.div>
+          <ProfessionCard key={prof.title} prof={prof} index={i} />
         ))}
       </div>
     </div>
-  </section>
+  </SectionWrapper>
 );
 
 export default ProfessionsSection;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import SectionWrapper from "./SectionWrapper";
 
 const testimonials = [
   { name: "Carlos Mendes", role: "Diretor de Arte, StudioX", text: "A Hazap entendeu exatamente o que eu precisava. Minha workstation roda projetos 3D pesados sem travar." },
@@ -16,7 +17,7 @@ const TestimonialsSection = () => {
   const prev = () => setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section id="depoimentos" className="py-24 bg-background">
+    <SectionWrapper number="06" id="depoimentos" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -77,7 +78,7 @@ const TestimonialsSection = () => {
           </div>
         </div>
       </div>
-    </section>
+    </SectionWrapper>
   );
 };
 
