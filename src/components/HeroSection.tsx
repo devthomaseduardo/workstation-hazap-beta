@@ -42,11 +42,11 @@ const HeroSection = () => {
           className="text-center lg:text-left"
           >
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading leading-tight mb-6">
-            Workstations que eliminam gargalos e{" "}
-            <span className="gradient-text">aceleram a produtividade da sua equipe</span>
+            Reduza atrasos em projetos críticos com{" "}
+            <span className="gradient-text">workstations sob medida</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mb-8 mx-auto lg:mx-0">
-            Consultoria e especificação para empresas, escritórios e estúdios que trabalham com software pesado e precisam de performance previsível no dia a dia.
+            Especificação consultiva para times de arquitetura, engenharia, criação e IA que precisam de performance previsível, sem retrabalho ou travamentos.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-3">
