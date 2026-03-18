@@ -10,11 +10,41 @@ import SectionWrapper from "./SectionWrapper";
 const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre workstations para ";
 
 const professions = [
-  { title: "Designers", desc: "Renderização em tempo real e edição de vídeo sem travamentos.", img: pcWhite, color: "from-purple-500/20" },
-  { title: "Arquitetos", desc: "Projetos 3D complexos com fluidez total no Revit, SketchUp e V-Ray.", img: pcRed, color: "from-red-500/20" },
-  { title: "Engenheiros", desc: "Simulações e cálculos pesados com máxima estabilidade.", img: pcBlue, color: "from-blue-500/20" },
-  { title: "Programadores", desc: "Compilação rápida, múltiplas VMs e ambientes de desenvolvimento.", img: pcOrange, color: "from-orange-500/20" },
-  { title: "Inteligência Artificial", desc: "Treinamento de modelos com GPUs profissionais de alto desempenho.", img: heroPC, color: "from-cyan-500/20" },
+  {
+    title: "Designers",
+    desc: "After Effects, Premiere e Blender abertos no mesmo fluxo, com preview mais fluido e render sem travar a entrega.",
+    img: pcWhite,
+    color: "from-purple-500/20",
+    spec: "Ryzen 9 ou i9 + RTX 4070 + 32GB/64GB",
+  },
+  {
+    title: "Arquitetos",
+    desc: "Revit, SketchUp, Enscape e V-Ray rodando com viewport estável para revisar e renderizar projetos grandes.",
+    img: pcRed,
+    color: "from-red-500/20",
+    spec: "Ryzen 9 ou i9 + RTX 4070/4080 + 64GB",
+  },
+  {
+    title: "Engenheiros",
+    desc: "SolidWorks, AutoCAD e simulações pesadas com foco em estabilidade, memória e processamento contínuo.",
+    img: pcBlue,
+    color: "from-blue-500/20",
+    spec: "i9 ou Ryzen 9 + 64GB + NVMe de alta leitura",
+  },
+  {
+    title: "Programadores",
+    desc: "Builds grandes, múltiplos containers, Android Studio, bancos locais e VMs sem estrangular CPU e RAM.",
+    img: pcOrange,
+    color: "from-orange-500/20",
+    spec: "Ryzen 9 + 64GB + 2TB NVMe",
+  },
+  {
+    title: "Inteligência Artificial",
+    desc: "Treine modelos, rode inferência local e lide com datasets pesados usando GPU dedicada e refrigeração dimensionada.",
+    img: heroPC,
+    color: "from-cyan-500/20",
+    spec: "RTX 4080/4090 + 64GB/128GB + NVMe",
+  },
 ];
 
 const ProfessionCard = ({ prof, index }: { prof: typeof professions[0]; index: number }) => {
@@ -44,6 +74,9 @@ const ProfessionCard = ({ prof, index }: { prof: typeof professions[0]; index: n
       <div className="p-5">
         <h3 className="font-heading font-semibold text-lg mb-2 text-foreground">{prof.title}</h3>
         <p className="text-sm text-muted-foreground mb-4">{prof.desc}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-4">
+          Configuração comum: {prof.spec}
+        </p>
         <a
           href={`${WHATSAPP_URL}${prof.title}`}
           target="_blank"
@@ -70,7 +103,7 @@ const ProfessionsSection = () => (
           Soluções para cada <span className="gradient-text">profissão</span>
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Configurações otimizadas para o seu fluxo de trabalho específico.
+          Não vendemos um PC genérico. Especificamos a máquina conforme software, carga de projeto e nível de exigência da sua rotina.
         </p>
       </motion.div>
 

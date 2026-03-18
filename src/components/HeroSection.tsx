@@ -1,9 +1,15 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { MessageCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import heroImg from "@/assets/hero-pc.jpg";
 
 const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre as workstations Hazap.";
+const proofPoints = [
+  "Arquitetura, engenharia, software e IA",
+  "+18.126 workstations entregues",
+  "Consultoria técnica baseada em software real",
+];
 
 const HeroSection = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,54 +37,58 @@ const HeroSection = () => {
             style={{ y: textY }}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8 }}
+          className="text-center lg:text-left"
+        >
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading leading-tight mb-6">
+            Workstations que eliminam travamentos e{" "}
+            <span className="gradient-text">multiplicam sua produtividade</span>
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-xl mb-8 mx-auto lg:mx-0">
+            Projetadas para quem trabalha com Revit, Blender, SolidWorks, Docker, Unreal e IA e não pode perder tempo com gargalo de hardware.
+          </p>
+
+          <div className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+            {proofPoints.map((point) => (
+              <span
+                key={point}
+                className="px-4 py-2 rounded-full border border-border bg-card/60 text-sm text-foreground/85"
+              >
+                {point}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-3">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gradient-bg px-8 py-4 rounded-xl text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 glow-orange"
+            >
+              <FaWhatsapp size={20} />
+              Falar com especialista
+            </a>
+            <a
+              href="#configuracoes"
+              className="px-8 py-4 rounded-xl font-semibold text-lg border border-border text-foreground hover:bg-secondary transition-colors text-center flex items-center justify-center gap-2"
+            >
+              Ver configurações reais
+              <ChevronRight size={18} />
+            </a>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
             className="text-center lg:text-left"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading leading-tight mb-6">
-              Performance{" "}
-              <span className="gradient-text">sem limites</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-xl mb-8 mx-auto lg:mx-0">
-              Workstations profissionais para designers, arquitetos, engenheiros, programadores e especialistas em IA.
+            <p className="text-xs text-muted-foreground mt-2">
+              Fale direto com quem especifica CPU, GPU, RAM e armazenamento para o seu cenário.
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gradient-bg px-8 py-4 rounded-xl text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 glow-orange"
-              >
-                <MessageCircle size={20} />
-                Falar com especialista
-              </a>
-              <a
-                href="#workstation"
-                className="px-8 py-4 rounded-xl font-semibold text-lg border border-border text-foreground hover:bg-secondary transition-colors text-center"
-              >
-                Configurar minha workstation
-              </a>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-center lg:text-left"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block gradient-bg px-10 py-4 rounded-2xl text-primary-foreground font-bold text-xl hover:scale-105 transition-transform glow-orange animate-pulse-glow"
-              >
-                QUERO SER ATENDIDO AGORA
-              </a>
-              <p className="text-xs text-muted-foreground mt-2">
-                Aperte o botão caso precise pular a fila
-              </p>
-            </motion.div>
           </motion.div>
+        </motion.div>
 
           <motion.div
             style={{ y: imgY, scale: imgScale }}

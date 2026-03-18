@@ -7,8 +7,9 @@ const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de saber m
 
 const navLinks = [
   { label: "Soluções", href: "#profissoes" },
+  { label: "Configurações", href: "#configuracoes" },
+  { label: "Benchmarks", href: "#benchmarks" },
   { label: "Diferenciais", href: "#diferenciais" },
-  { label: "Softwares", href: "#softwares" },
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "FAQ", href: "#faq" },
 ];

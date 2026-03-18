@@ -3,6 +3,8 @@ import HeroSection from "@/components/HeroSection";
 import ProfessionsSection from "@/components/ProfessionsSection";
 import DifferentialsSection from "@/components/DifferentialsSection";
 import SoftwareSection from "@/components/SoftwareSection";
+import ConfigurationExamplesSection from "@/components/ConfigurationExamplesSection";
+import BenchmarkSection from "@/components/BenchmarkSection";
 import CustomWorkstationSection from "@/components/CustomWorkstationSection";
 import TrustSection from "@/components/TrustSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -20,6 +22,8 @@ const Index = () => (
     <ProfessionsSection />
     <DifferentialsSection />
     <SoftwareSection />
+    <ConfigurationExamplesSection />
+    <BenchmarkSection />
     <CustomWorkstationSection />
     <TrustSection />
     <TestimonialsSection />

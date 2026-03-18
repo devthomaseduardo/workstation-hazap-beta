@@ -14,7 +14,7 @@ const MapSection = () => {
   const mapRotate = useTransform(scrollYProgress, [0, 1], [-2, 2]);
 
   return (
-    <SectionWrapper number="07" className="py-24 bg-surface-2">
+    <SectionWrapper number="09" className="py-24 bg-surface-2">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div

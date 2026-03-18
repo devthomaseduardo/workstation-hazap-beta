@@ -17,7 +17,7 @@ const faqs = [
 ];
 
 const FAQSection = () => (
-  <SectionWrapper number="09" id="faq" className="py-24 bg-surface-2">
+  <SectionWrapper number="11" id="faq" className="py-24 bg-surface-2">
     <div className="container mx-auto px-4 max-w-3xl">
       <motion.div
         initial={{ opacity: 0, y: 20 }}

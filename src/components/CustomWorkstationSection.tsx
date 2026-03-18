@@ -4,6 +4,12 @@ import pcOrange from "@/assets/pc-orange.jpg";
 import SectionWrapper from "./SectionWrapper";
 
 const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de solicitar uma configuração personalizada.";
+const decisionFactors = [
+  "Qual software precisa rodar ao mesmo tempo",
+  "Quanto tempo de render, build ou simulação você quer economizar",
+  "Qual volume de arquivos, texturas, modelos ou datasets existe hoje",
+  "Quanto de upgrade futuro a operação vai precisar",
+];
 
 const CustomWorkstationSection = () => {
   const imgRef = useRef<HTMLDivElement>(null);
@@ -16,7 +22,7 @@ const CustomWorkstationSection = () => {
   const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1.02, 0.98]);
 
   return (
-    <SectionWrapper number="04" id="workstation" className="py-24 bg-background">
+    <SectionWrapper number="06" id="workstation" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -45,8 +51,18 @@ const CustomWorkstationSection = () => {
               Soluções <span className="gradient-text">personalizadas</span> para cada fluxo de trabalho.
             </h2>
             <p className="text-muted-foreground text-lg mb-8 max-w-lg">
-              Nossa equipe projeta a workstation ideal para o seu dia a dia. Do processador à refrigeração, cada componente é escolhido com precisão.
+              Nossa equipe projeta a workstation ideal para o seu dia a dia. Antes de indicar peças, entendemos software, prazo, orçamento e peso real da operação.
             </p>
+            <div className="space-y-3 mb-8">
+              {decisionFactors.map((factor) => (
+                <div
+                  key={factor}
+                  className="rounded-xl border border-border bg-card/70 px-4 py-3 text-sm text-foreground/85"
+                >
+                  {factor}
+                </div>
+              ))}
+            </div>
             <a
               href={WHATSAPP_URL}
               target="_blank"

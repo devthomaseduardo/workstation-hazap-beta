@@ -5,7 +5,7 @@ import SectionWrapper from "./SectionWrapper";
 const stats = [
   { value: 59555, label: "clientes atendidos", prefix: "+" },
   { value: 18126, label: "workstations entregues", prefix: "+" },
-  { value: 17594, label: "projetos atendidos", prefix: "+" },
+  { value: 11, label: "anos de mercado", prefix: "+" },
 ];
 
 const AnimatedCounter = ({ target, prefix }: { target: number; prefix: string }) => {
@@ -39,7 +39,7 @@ const AnimatedCounter = ({ target, prefix }: { target: number; prefix: string })
 };
 
 const StatsSection = () => (
-  <SectionWrapper number="08" className="py-24 bg-background">
+  <SectionWrapper number="10" className="py-24 bg-background">
     <div className="container mx-auto px-4">
       <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
         {stats.map((stat, i) => (

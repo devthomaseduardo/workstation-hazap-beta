@@ -47,10 +47,26 @@ const FinalCTASection = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold font-heading mb-8 max-w-4xl mx-auto leading-tight">
-            Pare de perder tempo com computadores <span className="gradient-text">lentos.</span>
+            Pare de perder tempo com computadores <span className="gradient-text">subdimensionados.</span>
           </h2>
 
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+            Se você trabalha com projeto pesado, a decisão certa não é comprar qualquer PC forte. É investir na configuração exata para o seu fluxo.
+          </p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <a
+              href="#configuracoes"
+              className="px-8 py-4 rounded-xl font-semibold text-lg border border-border text-foreground hover:bg-secondary transition-colors text-center"
+            >
+              Ver configurações
+            </a>
+            <a
+              href="#simulador"
+              className="px-8 py-4 rounded-xl font-semibold text-lg border border-primary/30 text-foreground hover:bg-secondary transition-colors text-center"
+            >
+              Simular workstation
+            </a>
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -68,10 +84,10 @@ const FinalCTASection = () => {
             rel="noopener noreferrer"
             className="inline-block gradient-bg px-10 py-4 rounded-2xl text-primary-foreground font-bold text-xl hover:scale-105 transition-transform glow-orange animate-pulse-glow"
           >
-            QUERO SER ATENDIDO AGORA
+            QUERO UMA ESPECIFICAÇÃO AGORA
           </a>
           <p className="text-xs text-muted-foreground mt-2">
-            Aperte o botão caso precise pular a fila
+            Receba uma recomendação técnica conforme software, orçamento e tipo de projeto.
           </p>
         </motion.div>
       </div>

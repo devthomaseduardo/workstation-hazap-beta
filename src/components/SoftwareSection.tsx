@@ -1,17 +1,33 @@
 import { motion } from "framer-motion";
+import type { IconType } from "react-icons";
+import {
+  SiAutodesk,
+  SiBlender,
+  SiDavinciresolve,
+  SiUnity,
+  SiUnrealengine,
+} from "react-icons/si";
 import SectionWrapper from "./SectionWrapper";
 import ParticlesBackground from "./ParticlesBackground";
 
 const softwares = [
-  { name: "Adobe Creative Cloud", letter: "Ae" },
-  { name: "Blender", letter: "Bl" },
-  { name: "Unreal Engine", letter: "UE" },
-  { name: "Autodesk", letter: "Ad" },
-  { name: "SolidWorks", letter: "SW" },
-  { name: "DaVinci Resolve", letter: "DV" },
-  { name: "MATLAB", letter: "ML" },
-  { name: "Unity", letter: "Un" },
+  { name: "Adobe Creative Cloud", image: "/software/adobe-creative-cloud.svg", imageClassName: "max-h-10 w-auto" },
+  { name: "Blender", icon: SiBlender, color: "#F5792A" },
+  { name: "Unreal Engine", icon: SiUnrealengine, color: "#FFFFFF" },
+  { name: "Autodesk", icon: SiAutodesk, color: "#37A0CA" },
+  { name: "SolidWorks", image: "/software/solidworks.svg", imageClassName: "max-h-8 w-auto" },
+  { name: "DaVinci Resolve", icon: SiDavinciresolve, color: "#233A81" },
+  { name: "MATLAB", image: "/software/matlab.png", imageClassName: "max-h-10 w-auto" },
+  { name: "Unity", icon: SiUnity, color: "#FFFFFF" },
 ];
+
+interface SoftwareItem {
+  name: string;
+  icon?: IconType;
+  image?: string;
+  color?: string;
+  imageClassName?: string;
+}
 
 const SoftwareSection = () => (
   <SectionWrapper number="03" id="softwares" className="py-24 bg-surface-2 relative">
@@ -29,7 +45,7 @@ const SoftwareSection = () => (
       </motion.div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
-        {softwares.map((sw, i) => (
+        {softwares.map((sw: SoftwareItem, i) => (
           <motion.div
             key={sw.name}
             initial={{ opacity: 0, scale: 0.9 }}
@@ -40,11 +56,20 @@ const SoftwareSection = () => (
             className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all group"
           >
             <motion.div
-              className="w-16 h-16 rounded-xl gradient-bg flex items-center justify-center text-primary-foreground font-heading font-bold text-xl group-hover:glow-orange transition-shadow"
+              className="w-16 h-16 rounded-xl bg-secondary border border-border/60 flex items-center justify-center p-3 group-hover:glow-orange transition-shadow"
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 3, repeat: Infinity, delay: i * 0.3 }}
             >
-              {sw.letter}
+              {sw.icon ? (
+                <sw.icon size={34} style={{ color: sw.color }} aria-hidden />
+              ) : (
+                <img
+                  src={sw.image}
+                  alt={`${sw.name} logo`}
+                  className={sw.imageClassName ?? "max-h-10 w-auto object-contain"}
+                  loading="lazy"
+                />
+              )}
             </motion.div>
             <span className="text-sm text-muted-foreground text-center">{sw.name}</span>
           </motion.div>

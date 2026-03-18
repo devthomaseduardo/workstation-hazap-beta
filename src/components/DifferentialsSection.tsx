@@ -3,11 +3,31 @@ import { Brain, Wrench, Truck, Cpu, HeadphonesIcon } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 
 const differentials = [
-  { icon: Brain, title: "Consultoria técnica especializada", desc: "Especialistas que entendem seu fluxo de trabalho e recomendam a configuração ideal." },
-  { icon: Wrench, title: "Montagem personalizada", desc: "Cada workstation é montada sob medida para suas necessidades." },
-  { icon: Truck, title: "Entrega rápida", desc: "Logística otimizada para todo o Brasil com rastreamento em tempo real." },
-  { icon: Cpu, title: "Hardware profissional", desc: "Componentes certificados de marcas como NVIDIA, AMD e Intel." },
-  { icon: HeadphonesIcon, title: "Suporte especializado", desc: "Atendimento técnico dedicado pós-venda para sua tranquilidade." },
+  {
+    icon: Brain,
+    title: "Consultoria técnica especializada",
+    desc: "Recomendamos CPU, GPU, RAM e armazenamento com base em Revit, Blender, Docker, Unreal ou PyTorch e não em ficha pronta.",
+  },
+  {
+    icon: Wrench,
+    title: "Montagem personalizada",
+    desc: "Cada workstation é montada sob medida para orçamento, volume de projeto e tempo de render ou compilação exigido.",
+  },
+  {
+    icon: Truck,
+    title: "Entrega pronta para produção",
+    desc: "A máquina segue com sistema, drivers e ajustes para chegar pronta para trabalhar, não para começar do zero.",
+  },
+  {
+    icon: Cpu,
+    title: "Hardware profissional",
+    desc: "Componentes de marcas como NVIDIA, AMD e Intel selecionados para estabilidade térmica e performance sustentada.",
+  },
+  {
+    icon: HeadphonesIcon,
+    title: "Suporte especializado",
+    desc: "O atendimento continua após a entrega para ajustes, expansão e dúvidas do time técnico ou criativo.",
+  },
 ];
 
 const DifferentialsSection = () => (
@@ -22,6 +42,9 @@ const DifferentialsSection = () => (
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
           Por que escolher a <span className="gradient-text">Hazap</span>?
         </h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">
+          A proposta não é só vender hardware. É reduzir gargalo operacional com uma máquina que faz sentido para a sua carga real.
+        </p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
