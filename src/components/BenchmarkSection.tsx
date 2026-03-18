@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3, ChevronRight, MessageCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import SectionWrapper from "./SectionWrapper";
 import pcWhite from "@/assets/pc-white.jpg";
 import pcRed from "@/assets/pc-red.jpg";
@@ -136,7 +137,7 @@ const benchmarkScenarios = [
       {
         label: "IDE + emulador + banco local",
         baseline: "Queda de resposta sob carga",
-        recommended: "40% a 65% menos travamento",
+        recommended: "40% a 65% menos instabilidade",
         gain: "mais previsibilidade",
       },
     ],
@@ -198,10 +199,6 @@ const BenchmarkSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm text-foreground mb-5">
-            <BarChart3 size={16} className="text-primary" />
-            Prova técnica para quem compra com critério
-          </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
             Benchmarks por <span className="gradient-text">software e cenário de uso</span>
           </h2>
@@ -210,7 +207,7 @@ const BenchmarkSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
+        <div className="grid gap-8 items-start lg:grid-cols-[0.95fr_1.05fr]">
           <div className="space-y-3">
             {benchmarkScenarios.map((item) => {
               const isActive = item.id === selectedId;
@@ -222,21 +219,18 @@ const BenchmarkSection = () => {
                   onClick={() => setSelectedId(item.id)}
                   className={`w-full rounded-2xl border p-5 text-left transition-all ${
                     isActive
-                      ? "border-primary/40 bg-card shadow-[0_0_0_1px_hsl(var(--primary)/0.08)]"
-                      : "border-border bg-card/60 hover:border-primary/20"
+                      ? "border-primary/40 bg-card shadow-[0_0_0_1px_hsl(var(--primary)/0.08)] lg:translate-x-1 lg:-translate-y-0.5"
+                      : "border-border bg-card/60 hover:border-primary/20 hover:-translate-y-0.5"
                   }`}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    {item.category}
-                  </p>
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <h3 className="font-heading font-semibold text-foreground">{item.label}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{item.headline}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{item.category} · {item.headline}</p>
                     </div>
                     <ChevronRight
                       size={18}
-                      className={`shrink-0 transition-transform ${isActive ? "translate-x-1 text-primary" : "text-muted-foreground"}`}
+                      className={`shrink-0 transition-transform ${isActive ? "translate-x-2 text-primary" : "text-muted-foreground"}`}
                     />
                   </div>
                 </button>
@@ -249,47 +243,41 @@ const BenchmarkSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
-            className="rounded-[2rem] border border-border bg-card p-8 lg:p-10"
+            className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 lg:p-10"
           >
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-border mb-8">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-border mb-8">
               <img
                 src={scenario.image}
                 alt={`Referência visual de workstation para ${scenario.label}`}
-                className="h-64 w-full object-cover"
+                className="w-full h-72 sm:h-80 md:h-96 object-cover md:object-contain saturate-[0.86] contrast-110"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-              <div className="absolute left-5 right-5 bottom-5 flex items-end justify-between gap-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+              <div className="absolute left-5 right-5 bottom-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    {scenario.category}
-                  </p>
                   <p className="text-lg font-heading font-semibold text-foreground">{scenario.label}</p>
                 </div>
-                <div className="hidden sm:block rounded-xl border border-primary/20 bg-background/70 px-4 py-3 text-sm text-foreground max-w-xs">
+                <div className="rounded-xl border border-primary/20 bg-background/80 px-4 py-2 text-xs sm:text-sm text-foreground max-w-xs">
                   {scenario.reference}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
+            <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
-                  {scenario.category}
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-heading font-semibold mb-3">
+                <h3 className="text-xl sm:text-2xl font-heading font-semibold mb-2">
                   {scenario.label}
                 </h3>
-                <p className="text-muted-foreground max-w-2xl">{scenario.summary}</p>
+                <p className="text-muted-foreground max-w-2xl">{scenario.category} · {scenario.summary}</p>
               </div>
-              <div className="sm:hidden rounded-2xl border border-primary/20 bg-primary/10 px-4 py-3 text-sm text-foreground max-w-xs">
+              <div className="sm:hidden rounded-2xl border border-primary/20 bg-primary/10 px-4 py-2 text-sm text-foreground max-w-xs">
                 {scenario.reference}
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-4 mb-8">
-              <div className="rounded-2xl border border-border bg-background/50 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-3">
+            <div className="grid md:grid-cols-2 gap-4 mb-6">
+              <div className="rounded-2xl border border-border bg-background/50 p-4 sm:p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2">
                   Setup comum
                 </p>
                 <div className="space-y-3">
@@ -304,8 +292,8 @@ const BenchmarkSection = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+              <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
                   Hazap recomendada
                 </p>
                 <div className="space-y-3">
@@ -321,11 +309,11 @@ const BenchmarkSection = () => {
               </div>
             </div>
 
-            <div className="space-y-4 mb-8">
+            <div className="space-y-4 mb-6">
               {scenario.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl border border-border bg-background/40 p-5"
+                  className="rounded-2xl border border-border bg-background/50 p-4 sm:p-5 transition-all duration-200 hover:border-primary/25 hover:shadow-[0_10px_40px_rgba(255,138,0,0.12)] hover:-translate-y-0.5"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
                     <h4 className="font-heading font-semibold text-foreground">{metric.label}</h4>
@@ -353,23 +341,23 @@ const BenchmarkSection = () => {
 
             <div className="rounded-2xl border border-border bg-background/60 p-5">
               <p className="text-sm text-muted-foreground mb-4">
-                Estes números são referências comerciais para acelerar a decisão. Benchmark validado depende de versão do software, cena, resolução, plugins, dataset e método de teste.
+                Os ganhos variam conforme versão do software, cena, plugins, dataset e método de teste. Na consultoria, ajustamos a leitura ao seu ambiente real.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={`https://wa.me/5511999999999?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gradient-bg px-6 py-3 rounded-xl text-primary-foreground font-semibold flex items-center justify-center gap-2"
+                  className="gradient-bg px-6 py-3 rounded-xl text-primary-foreground font-semibold flex items-center justify-center gap-2 shadow-md"
                 >
-                  <MessageCircle size={18} />
-                  Validar meu benchmark
+                  <FaWhatsapp size={18} />
+                  Validar meu cenário
                 </a>
                 <a
-                  href="#simulador"
+                  href="#workstation"
                   className="px-6 py-3 rounded-xl border border-border text-foreground font-semibold flex items-center justify-center gap-2"
                 >
-                  Cruza com meu orçamento
+                  Solicitar leitura do meu fluxo
                   <ChevronRight size={18} />
                 </a>
               </div>

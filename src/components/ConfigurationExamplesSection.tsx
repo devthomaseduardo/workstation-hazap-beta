@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, ChevronRight, MessageCircle } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import SectionWrapper from "./SectionWrapper";
 
 const exampleConfigurations = [
@@ -21,128 +22,134 @@ const exampleConfigurations = [
   },
 ];
 
+const recommendationLevels = {
+  professional: "Base profissional",
+  advanced: "Multitarefa intensiva",
+  critical: "Operação crítica",
+} as const;
+
 const simulatorProfiles = {
   designers: {
-    label: "Designers",
+    label: "Design e vídeo",
     software: "Adobe CC, DaVinci, Blender",
-    budgets: {
-      "até 12 mil": {
+    recommendations: {
+      professional: {
         cpu: "Ryzen 7",
         gpu: "RTX 4060 Ti",
         ram: "32GB",
         storage: "1TB NVMe",
-        note: "Ideal para edição 4K, motion e render moderado.",
+        note: "Base recomendada para edição, motion e render moderado com boa folga operacional.",
       },
-      "12 a 20 mil": {
+      advanced: {
         cpu: "Ryzen 9",
         gpu: "RTX 4070",
         ram: "64GB",
         storage: "2TB NVMe",
-        note: "Recomendado para multitarefa criativa intensa e projetos maiores.",
+        note: "Indicada para multitarefa criativa intensa, timelines maiores e maior simultaneidade.",
       },
-      "20 mil +": {
+      critical: {
         cpu: "Intel i9 ou Ryzen 9",
         gpu: "RTX 4080",
         ram: "64GB/128GB",
         storage: "2TB NVMe + SSD adicional",
-        note: "Para estúdios com render frequente e arquivos pesados.",
+        note: "Voltada para estúdios com render frequente, arquivos pesados e rotina contínua de exportação.",
       },
     },
   },
   arquitetos: {
-    label: "Arquitetos",
+    label: "Arquitetura",
     software: "Revit, SketchUp, Enscape, V-Ray",
-    budgets: {
-      "até 12 mil": {
+    recommendations: {
+      professional: {
         cpu: "Intel i7",
         gpu: "RTX 4060",
         ram: "32GB",
         storage: "1TB NVMe",
-        note: "Boa base para BIM e render mais leve.",
+        note: "Boa base para BIM, modelagem e render de revisão com carga moderada.",
       },
-      "12 a 20 mil": {
+      advanced: {
         cpu: "Intel i9",
         gpu: "RTX 4070 Super",
         ram: "64GB",
         storage: "2TB NVMe",
-        note: "Equilíbrio forte para projeto, viewport e render.",
+        note: "Equilíbrio sólido para projeto, viewport e render em escritórios com revisões constantes.",
       },
-      "20 mil +": {
+      critical: {
         cpu: "Intel i9",
         gpu: "RTX 4080",
         ram: "64GB/128GB",
         storage: "2TB NVMe + SSD",
-        note: "Para escritórios com cenas pesadas e alta demanda de revisão.",
+        note: "Pensada para escritórios com cenas pesadas, bibliotecas grandes e alta demanda de revisão.",
       },
     },
   },
   programadores: {
-    label: "Programadores",
+    label: "Desenvolvimento",
     software: "Docker, VMs, Android Studio, bancos locais",
-    budgets: {
-      "até 12 mil": {
+    recommendations: {
+      professional: {
         cpu: "Ryzen 7",
         gpu: "GPU dedicada de entrada",
         ram: "32GB",
         storage: "1TB NVMe",
-        note: "Boa base para containers, IDEs e multitarefa.",
+        note: "Boa base para containers, IDEs, banco local e multitarefa do dia a dia.",
       },
-      "12 a 20 mil": {
+      advanced: {
         cpu: "Ryzen 9",
         gpu: "RTX 4060/4070",
         ram: "64GB",
         storage: "2TB NVMe",
-        note: "Para squads com builds pesadas, virtualização e mobile.",
+        note: "Indicada para squads com builds pesadas, virtualização, mobile e ambientes paralelos.",
       },
-      "20 mil +": {
+      critical: {
         cpu: "Ryzen 9 topo de linha",
         gpu: "RTX 4070/4080",
         ram: "128GB",
         storage: "2TB NVMe + SSD",
-        note: "Para ambientes paralelos e uso intensivo de VMs.",
+        note: "Voltada para ambientes paralelos, múltiplas VMs e alta simultaneidade de processos.",
       },
     },
   },
   ia: {
     label: "IA e Machine Learning",
     software: "PyTorch, inferência local, fine-tuning",
-    budgets: {
-      "até 12 mil": {
+    recommendations: {
+      professional: {
         cpu: "Ryzen 7",
         gpu: "RTX 4060 Ti 16GB",
         ram: "32GB",
         storage: "1TB NVMe",
-        note: "Entrada sólida para protótipo local com GPU.",
+        note: "Entrada sólida para protótipos locais, inferência e validação inicial com GPU.",
       },
-      "12 a 20 mil": {
+      advanced: {
         cpu: "Ryzen 9",
         gpu: "RTX 4070 Ti Super",
         ram: "64GB",
         storage: "2TB NVMe",
-        note: "Boa base para datasets maiores e treino moderado.",
+        note: "Boa base para datasets maiores, treino moderado e uso frequente de GPU.",
       },
-      "20 mil +": {
+      critical: {
         cpu: "Ryzen 9 7950X",
         gpu: "RTX 4090",
         ram: "128GB",
         storage: "2TB NVMe + 4TB SSD",
-        note: "Para treino local pesado, lotes grandes e uso contínuo de GPU.",
+        note: "Pensada para treino local pesado, lotes grandes e uso contínuo de GPU na operação.",
       },
     },
   },
 } as const;
 
 type SimulatorProfile = keyof typeof simulatorProfiles;
-type BudgetLabel = keyof (typeof simulatorProfiles)["designers"]["budgets"];
+type RecommendationLevel = keyof typeof recommendationLevels;
 
 const ConfigurationExamplesSection = () => {
   const [profile, setProfile] = useState<SimulatorProfile>("designers");
-  const [budget, setBudget] = useState<BudgetLabel>("12 a 20 mil");
+  const [level, setLevel] = useState<RecommendationLevel>("advanced");
 
-  const recommendation = simulatorProfiles[profile].budgets[budget];
+  const recommendation = simulatorProfiles[profile].recommendations[level];
 
   const whatsappMessage = encodeURIComponent(
-    `Olá! Quero simular uma workstation Hazap para ${simulatorProfiles[profile].label} na faixa de ${budget}.`
+    `Olá! Quero uma recomendação inicial de workstation para ${simulatorProfiles[profile].label}, no perfil ${recommendationLevels[level]}.`
   );
 
   return (
@@ -155,10 +162,10 @@ const ConfigurationExamplesSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
-            Configurações reais para quem trabalha com <span className="gradient-text">projeto pesado</span>
+            Configurações sugeridas para <span className="gradient-text">fluxos profissionais</span>
           </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
-            Antes de falar com um vendedor, veja exemplos de builds usadas nesse tipo de operação e simule a faixa ideal para o seu cenário.
+            Use estes perfis como referência técnica de CPU, GPU, memória e armazenamento antes da conversa consultiva.
           </p>
         </motion.div>
 
@@ -170,11 +177,8 @@ const ConfigurationExamplesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08 }}
-              className="rounded-2xl border border-border bg-card p-6"
+              className="flex h-full flex-col rounded-2xl border border-border bg-card p-6"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                Exemplo de configuração
-              </p>
               <h3 className="text-xl font-heading font-semibold text-foreground mb-2">{config.title}</h3>
               <p className="text-sm text-muted-foreground mb-5">{config.audience}</p>
               <div className="space-y-3">
@@ -190,7 +194,7 @@ const ConfigurationExamplesSection = () => {
         </div>
 
         <motion.div
-          id="simulador"
+          id="diagnostico"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -198,14 +202,11 @@ const ConfigurationExamplesSection = () => {
         >
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
-                Simulador rápido
-              </p>
               <h3 className="text-2xl sm:text-3xl font-heading font-semibold mb-4">
-                Descubra a faixa de workstation mais coerente para o seu uso
+                Veja o perfil de workstation mais aderente ao seu cenário
               </h3>
               <p className="text-muted-foreground mb-6 max-w-xl">
-                Escolha sua área e orçamento para ver uma recomendação inicial. Isso não substitui a consultoria, mas acelera a decisão.
+                Escolha a área e o nível de carga da operação para receber uma recomendação inicial de componentes.
               </p>
 
               <div className="mb-6">
@@ -229,20 +230,20 @@ const ConfigurationExamplesSection = () => {
               </div>
 
               <div>
-                <p className="text-sm font-semibold text-foreground mb-3">2. Qual é a faixa de investimento?</p>
+                <p className="text-sm font-semibold text-foreground mb-3">2. Como é a carga da sua operação?</p>
                 <div className="flex flex-wrap gap-3">
-                  {(Object.keys(simulatorProfiles[profile].budgets) as BudgetLabel[]).map((item) => (
+                  {(Object.keys(recommendationLevels) as RecommendationLevel[]).map((item) => (
                     <button
                       key={item}
                       type="button"
-                      onClick={() => setBudget(item)}
+                      onClick={() => setLevel(item)}
                       className={`px-4 py-2 rounded-full border transition-colors ${
-                        budget === item
+                        level === item
                           ? "border-primary bg-primary/10 text-foreground"
                           : "border-border text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      {item}
+                      {recommendationLevels[item]}
                     </button>
                   ))}
                 </div>
@@ -250,11 +251,9 @@ const ConfigurationExamplesSection = () => {
             </div>
 
             <div className="rounded-2xl border border-primary/20 bg-background/60 p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
-                Recomendação inicial
-              </p>
               <h4 className="text-xl font-heading font-semibold mb-2">{simulatorProfiles[profile].label}</h4>
-              <p className="text-sm text-muted-foreground mb-6">{simulatorProfiles[profile].software}</p>
+              <p className="text-sm text-muted-foreground mb-2">{simulatorProfiles[profile].software}</p>
+              <p className="text-sm text-foreground/80 mb-6">{recommendationLevels[level]}</p>
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between gap-4 text-sm">
                   <span className="text-muted-foreground">CPU</span>
@@ -279,16 +278,16 @@ const ConfigurationExamplesSection = () => {
                   href={`https://wa.me/5511999999999?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gradient-bg px-6 py-3 rounded-xl text-primary-foreground font-semibold flex items-center justify-center gap-2"
+                  className="gradient-bg px-6 py-3 rounded-xl text-primary-foreground font-semibold flex items-center justify-center gap-2 shadow-md"
                 >
-                  <MessageCircle size={18} />
-                  Simular no WhatsApp
+                  <FaWhatsapp size={18} />
+                  Falar com consultor sobre esta configuração
                 </a>
                 <a
                   href="#workstation"
                   className="px-6 py-3 rounded-xl border border-border text-foreground font-semibold flex items-center justify-center gap-2"
                 >
-                  Entender como montamos
+                  Entender o processo consultivo
                   <ChevronRight size={18} />
                 </a>
               </div>

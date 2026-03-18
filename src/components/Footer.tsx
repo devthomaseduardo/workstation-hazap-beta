@@ -1,5 +1,5 @@
 import logo from "@/assets/logo-hazap.png";
-import { Shield, CreditCard } from "lucide-react";
+import { HeadphonesIcon, Shield } from "lucide-react";
 
 const Footer = () => (
   <footer className="py-16 bg-background border-t border-border">
@@ -9,7 +9,7 @@ const Footer = () => (
         <div>
           <img src={logo} alt="Hazap" className="h-10 mb-4" />
           <p className="text-sm text-muted-foreground max-w-xs">
-            Workstations profissionais de alto desempenho para quem não aceita limitações.
+            Consultoria e workstations profissionais dimensionadas para equipes e operações críticas.
           </p>
         </div>
 
@@ -31,18 +31,18 @@ const Footer = () => (
 
         {/* Trust seals */}
         <div>
-          <h4 className="font-heading font-semibold text-foreground mb-4">Segurança</h4>
+          <h4 className="font-heading font-semibold text-foreground mb-4">Atendimento</h4>
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 rounded-lg bg-card border border-border">
               <Shield size={20} className="text-primary" />
             </div>
-            <span className="text-sm text-muted-foreground">Site seguro SSL</span>
+            <span className="text-sm text-muted-foreground">Consultoria técnica dedicada</span>
           </div>
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-card border border-border">
-              <CreditCard size={20} className="text-primary" />
+              <HeadphonesIcon size={20} className="text-primary" />
             </div>
-            <span className="text-sm text-muted-foreground">Visa, Master, PIX, Boleto</span>
+            <span className="text-sm text-muted-foreground">Entrega nacional com suporte remoto</span>
           </div>
         </div>
       </div>

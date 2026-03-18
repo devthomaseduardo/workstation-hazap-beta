@@ -8,12 +8,30 @@ import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 
 const faqs = [
-  { q: "Qual o prazo de entrega?", a: "Nosso prazo médio é de 7 a 15 dias úteis, dependendo da configuração escolhida e da sua localização." },
-  { q: "Vocês oferecem garantia?", a: "Sim! Todas as workstations possuem garantia de 1 ano para peças e mão de obra, além do suporte técnico incluso." },
-  { q: "Posso parcelar?", a: "Sim, aceitamos parcelamento em até 12x no cartão de crédito, além de PIX e boleto bancário." },
-  { q: "A workstation vem com sistema operacional?", a: "Sim, instalamos e configuramos o sistema operacional e drivers otimizados para seu uso profissional." },
-  { q: "Como funciona a consultoria técnica?", a: "Nossos especialistas analisam seu fluxo de trabalho e recomendam a configuração ideal, sem compromisso." },
-  { q: "Vocês entregam para todo o Brasil?", a: "Sim! Entregamos em todo o território nacional com logística dedicada e embalagem reforçada." },
+  {
+    q: "Como funciona a consultoria técnica?",
+    a: "Levantamos softwares, rotina de uso, simultaneidade, volume de arquivos e expectativa de expansão antes de recomendar a configuração.",
+  },
+  {
+    q: "Vocês atendem apenas empresas?",
+    a: "Atendemos equipes, escritórios, estúdios e profissionais que precisam de especificação técnica alinhada ao fluxo de trabalho.",
+  },
+  {
+    q: "A workstation já chega pronta para produção?",
+    a: "Sim. Entregamos a máquina montada, validada e preparada para entrar em operação no ambiente profissional.",
+  },
+  {
+    q: "Há suporte após a entrega?",
+    a: "Sim. O acompanhamento continua para ajustes, dúvidas e planejamento de expansão quando necessário.",
+  },
+  {
+    q: "Vocês entregam para todo o Brasil?",
+    a: "Sim. O atendimento e a logística cobrem todas as regiões do país.",
+  },
+  {
+    q: "Posso pedir uma recomendação sem configuração fechada?",
+    a: "Pode. A consultoria existe justamente para transformar o seu cenário de uso em uma especificação objetiva.",
+  },
 ];
 
 const FAQSection = () => (
@@ -43,15 +61,10 @@ const FAQSection = () => (
               value={`faq-${i}`}
               className="bg-card border border-border rounded-xl px-6 data-[state=open]:border-primary/30 transition-colors"
             >
-              <AccordionTrigger className="text-left font-heading font-semibold text-foreground hover:no-underline gap-4">
-                <span className="flex items-center gap-3">
-                  <span className="text-sm gradient-text font-bold min-w-[28px]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {faq.q}
-                </span>
+              <AccordionTrigger className="text-left font-heading font-semibold text-foreground hover:no-underline">
+                {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pl-10">
+              <AccordionContent className="text-muted-foreground">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

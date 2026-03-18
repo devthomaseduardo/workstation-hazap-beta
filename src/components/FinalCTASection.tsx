@@ -1,10 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import pcBlue from "@/assets/pc-blue.jpg";
 import SectionWrapper from "./SectionWrapper";
 
-const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Quero ser atendido agora!";
+const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Quero conversar sobre a workstation ideal para a minha operação.";
 
 const FinalCTASection = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,22 +23,11 @@ const FinalCTASection = () => {
           style={{ y: bgY, scale: bgScale }}
           src={pcBlue}
           alt=""
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover saturate-[0.66] contrast-105"
         />
-        <div className="absolute inset-0 bg-background/85" />
+        <div className="absolute inset-0 bg-background/88" />
         <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
       </div>
-
-      {/* Large "10" number */}
-      <motion.span
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 0.05 }}
-        viewport={{ once: true }}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-[20rem] sm:text-[28rem] font-heading font-bold text-foreground pointer-events-none select-none leading-none z-[1]"
-        aria-hidden
-      >
-        10
-      </motion.span>
 
       <div className="container mx-auto px-4 relative z-10 text-center">
         <motion.div
@@ -47,25 +36,19 @@ const FinalCTASection = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold font-heading mb-8 max-w-4xl mx-auto leading-tight">
-            Pare de perder tempo com computadores <span className="gradient-text">subdimensionados.</span>
+            Planeje a próxima workstation da sua operação com <span className="gradient-text">orientação técnica</span>
           </h2>
 
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Se você trabalha com projeto pesado, a decisão certa não é comprar qualquer PC forte. É investir na configuração exata para o seu fluxo.
+            Converse com a Hazap para definir CPU, GPU, memória, armazenamento e margem de expansão conforme o fluxo real da sua equipe.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="#configuracoes"
               className="px-8 py-4 rounded-xl font-semibold text-lg border border-border text-foreground hover:bg-secondary transition-colors text-center"
             >
-              Ver configurações
-            </a>
-            <a
-              href="#simulador"
-              className="px-8 py-4 rounded-xl font-semibold text-lg border border-primary/30 text-foreground hover:bg-secondary transition-colors text-center"
-            >
-              Simular workstation
+              Ver exemplos de configuração
             </a>
             <a
               href={WHATSAPP_URL}
@@ -73,21 +56,12 @@ const FinalCTASection = () => {
               rel="noopener noreferrer"
               className="gradient-bg px-8 py-4 rounded-xl text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 glow-orange"
             >
-              <MessageCircle size={20} />
-              Falar com especialista
+              <FaWhatsapp size={20} />
+              Falar com consultor
             </a>
           </div>
-
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block gradient-bg px-10 py-4 rounded-2xl text-primary-foreground font-bold text-xl hover:scale-105 transition-transform glow-orange animate-pulse-glow"
-          >
-            QUERO UMA ESPECIFICAÇÃO AGORA
-          </a>
           <p className="text-xs text-muted-foreground mt-2">
-            Receba uma recomendação técnica conforme software, orçamento e tipo de projeto.
+            Receba uma recomendação técnica baseada em software, simultaneidade de uso e evolução da equipe.
           </p>
         </motion.div>
       </div>

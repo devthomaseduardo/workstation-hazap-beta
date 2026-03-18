@@ -27,7 +27,25 @@ const sectors = [
   },
   {
     title: "Times internos de empresas",
-    desc: "Equipes que não podem parar por travamento, gargalo ou compra mal dimensionada.",
+    desc: "Equipes que precisam de previsibilidade operacional e especificação bem dimensionada.",
+  },
+];
+
+const trustPillars = [
+  {
+    icon: Shield,
+    title: "Diagnóstico por software",
+    desc: "Levantamento de aplicações, plugins e arquivos críticos antes da recomendação.",
+  },
+  {
+    icon: Award,
+    title: "Montagem validada",
+    desc: "Componentes escolhidos para estabilidade, refrigeração e margem de expansão.",
+  },
+  {
+    icon: Clock,
+    title: "Suporte consultivo",
+    desc: "Acompanhamento para implantação, ajustes e próximos ciclos da operação.",
   },
 ];
 
@@ -44,17 +62,14 @@ const TrustSection = () => (
           <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
             <img
               src={heroPc}
-              alt="Workstation Hazap em ambiente de apresentação"
-              className="h-[480px] w-full object-cover"
+              alt="Workstation Hazap em ambiente profissional"
+              className="w-full max-h-[520px] object-contain sm:object-cover sm:h-[440px] lg:h-[480px] saturate-[0.74] contrast-110"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
             <div className="absolute left-6 right-6 bottom-6 rounded-2xl border border-primary/20 bg-background/75 p-5 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                Confiança construída na prática
-              </p>
               <p className="text-sm text-foreground/90">
-                Para ticket alto, a percepção de qualidade importa. Mostrar máquina, acabamento e contexto visual ajuda a sustentar a proposta premium.
+                Acabamento limpo, montagem organizada e validação pensada para uso contínuo em fluxos profissionais.
               </p>
             </div>
           </div>
@@ -64,12 +79,26 @@ const TrustSection = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="hidden sm:block absolute -right-8 -bottom-8 w-48 overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-xl"
+            className="absolute -right-8 -bottom-8 hidden w-48 overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-xl sm:block"
           >
             <img
               src={pcWhite}
               alt="Detalhe de workstation Hazap"
-              className="h-48 w-full object-cover"
+              className="h-48 w-full object-contain saturate-[0.74] contrast-105"
+              loading="lazy"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-4 block sm:hidden rounded-[1.5rem] border border-border bg-card shadow-xl overflow-hidden"
+          >
+            <img
+              src={pcWhite}
+              alt="Detalhe de workstation Hazap"
+              className="w-full h-44 object-contain saturate-[0.74] contrast-105"
               loading="lazy"
             />
           </motion.div>
@@ -82,29 +111,23 @@ const TrustSection = () => (
             viewport={{ once: true }}
             className="text-center lg:text-left mb-16"
           >
-            <div className="inline-flex items-center gap-4 bg-card border border-border rounded-2xl px-8 py-6 mb-8">
-              <div className="flex gap-3">
-                <div className="p-3 rounded-xl gradient-bg">
-                  <Shield size={24} className="text-primary-foreground" />
+            <div className="grid gap-3 sm:grid-cols-3 mb-8">
+              {trustPillars.map((pillar) => (
+                <div key={pillar.title} className="rounded-2xl border border-border bg-card px-5 py-5 text-left">
+                  <div className="mb-3 inline-flex rounded-xl border border-primary/15 bg-primary/10 p-3 text-primary">
+                    <pillar.icon size={20} />
+                  </div>
+                  <p className="mb-2 font-heading font-semibold text-foreground">{pillar.title}</p>
+                  <p className="text-sm text-muted-foreground">{pillar.desc}</p>
                 </div>
-                <div className="p-3 rounded-xl gradient-bg">
-                  <Award size={24} className="text-primary-foreground" />
-                </div>
-                <div className="p-3 rounded-xl gradient-bg">
-                  <Clock size={24} className="text-primary-foreground" />
-                </div>
-              </div>
-              <div className="text-left">
-                <p className="text-4xl sm:text-5xl font-heading font-bold gradient-text">+11 anos</p>
-                <p className="text-muted-foreground text-sm">de excelência no mercado</p>
-              </div>
+              ))}
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-bold font-heading mb-4">
-              Mais de <span className="gradient-text">59.555 clientes</span> atendidos em áreas críticas
+              Estrutura pensada para <span className="gradient-text">operações que precisam de previsibilidade</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl lg:mx-0">
-              Quando a carga de trabalho é pesada, o padrão de compra muda. O cliente quer especificação certa, prazo e previsibilidade.
+              Da especificação ao suporte pós-entrega, o foco é reduzir atrito técnico e manter a equipe produtiva em softwares críticos.
             </p>
           </motion.div>
 
@@ -116,8 +139,8 @@ const TrustSection = () => (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                whileHover={{ scale: 1.05, borderColor: "hsl(25 100% 50% / 0.3)" }}
-                className="p-6 rounded-xl bg-card border border-border transition-all text-left col-span-2 sm:col-span-2"
+                whileHover={{ scale: 1.05, borderColor: "hsl(var(--primary) / 0.22)" }}
+                className="p-6 rounded-xl bg-card border border-border transition-all text-left col-span-2 sm:col-span-2 min-h-[150px]"
               >
                 <div>
                   <p className="text-foreground font-heading font-semibold text-lg mb-2">{sector.title}</p>

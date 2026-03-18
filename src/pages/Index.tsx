@@ -9,7 +9,6 @@ import CustomWorkstationSection from "@/components/CustomWorkstationSection";
 import TrustSection from "@/components/TrustSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import MapSection from "@/components/MapSection";
-import StatsSection from "@/components/StatsSection";
 import FAQSection from "@/components/FAQSection";
 import FinalCTASection from "@/components/FinalCTASection";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -28,7 +27,6 @@ const Index = () => (
     <TrustSection />
     <TestimonialsSection />
     <MapSection />
-    <StatsSection />
     <FAQSection />
     <FinalCTASection />
     <Footer />

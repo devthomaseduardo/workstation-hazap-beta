@@ -9,7 +9,7 @@ interface SectionWrapperProps {
   showNumber?: boolean;
 }
 
-const SectionWrapper = ({ number, children, className = "", id, showNumber = true }: SectionWrapperProps) => {
+const SectionWrapper = ({ number, children, className = "", id, showNumber = false }: SectionWrapperProps) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,

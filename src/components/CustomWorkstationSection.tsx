@@ -3,12 +3,12 @@ import { useRef } from "react";
 import pcOrange from "@/assets/pc-orange.jpg";
 import SectionWrapper from "./SectionWrapper";
 
-const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de solicitar uma configuração personalizada.";
+const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Quero solicitar um diagnóstico técnico para a minha operação.";
 const decisionFactors = [
-  "Qual software precisa rodar ao mesmo tempo",
-  "Quanto tempo de render, build ou simulação você quer economizar",
-  "Qual volume de arquivos, texturas, modelos ou datasets existe hoje",
-  "Quanto de upgrade futuro a operação vai precisar",
+  "Quais softwares e plugins precisam rodar ao mesmo tempo",
+  "Qual nível de simultaneidade a equipe exige no dia a dia",
+  "Qual volume de arquivos, modelos, assets ou datasets existe hoje",
+  "Como a workstation deve evoluir nos próximos ciclos da operação",
 ];
 
 const CustomWorkstationSection = () => {
@@ -31,15 +31,15 @@ const CustomWorkstationSection = () => {
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative rounded-2xl overflow-hidden glow-orange"
+            className="relative overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_rgba(7,10,16,0.35)]"
           >
             <img
               src={pcOrange}
               alt="Workstation personalizada Hazap"
-              className="w-full h-auto rounded-2xl"
+              className="h-auto w-full rounded-2xl saturate-[0.72] contrast-105"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-background/55 to-transparent" />
           </motion.div>
 
           <motion.div
@@ -48,10 +48,10 @@ const CustomWorkstationSection = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-6">
-              Soluções <span className="gradient-text">personalizadas</span> para cada fluxo de trabalho.
+              Diagnóstico e especificação <span className="gradient-text">para cada operação</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-8 max-w-lg">
-              Nossa equipe projeta a workstation ideal para o seu dia a dia. Antes de indicar peças, entendemos software, prazo, orçamento e peso real da operação.
+              Nossa equipe projeta a workstation ideal para o seu contexto. Antes de indicar componentes, entendemos software, rotina de uso, carga crítica e plano de expansão.
             </p>
             <div className="space-y-3 mb-8">
               {decisionFactors.map((factor) => (
@@ -69,7 +69,7 @@ const CustomWorkstationSection = () => {
               rel="noopener noreferrer"
               className="inline-block gradient-bg px-8 py-4 rounded-xl text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity glow-orange"
             >
-              Solicitar configuração
+              Solicitar diagnóstico técnico
             </a>
           </motion.div>
         </div>

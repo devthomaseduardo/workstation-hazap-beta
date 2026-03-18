@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-hazap.png";
 
-const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre as workstations Hazap.";
+const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Quero entender a workstation ideal para a minha operação.";
 
 const navLinks = [
   { label: "Soluções", href: "#profissoes" },
@@ -43,7 +43,7 @@ const Navbar = () => {
             rel="noopener noreferrer"
             className="gradient-bg px-5 py-2.5 rounded-lg text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
           >
-            Falar com especialista
+            Solicitar diagnóstico
           </a>
         </div>
 
@@ -80,7 +80,7 @@ const Navbar = () => {
                 rel="noopener noreferrer"
                 className="gradient-bg px-5 py-3 rounded-lg text-center font-semibold text-primary-foreground"
               >
-                Falar com especialista
+                Solicitar diagnóstico
               </a>
             </div>
           </motion.div>

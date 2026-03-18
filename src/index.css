@@ -54,6 +54,9 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(circle at top, rgba(255, 138, 0, 0.12), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
   }
 
   h1, h2, h3, h4, h5, h6 {

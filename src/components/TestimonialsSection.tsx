@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import pcWhite from "@/assets/pc-white.jpg";
 import pcRed from "@/assets/pc-red.jpg";
 import heroPc from "@/assets/hero-pc.jpg";
@@ -12,13 +12,13 @@ const testimonials = [
     name: "Carlos Mendes",
     role: "Diretor de Arte, StudioX",
     image: pcWhite,
-    text: "Precisávamos rodar After Effects, Premiere e Blender no mesmo fluxo. A Hazap especificou a máquina certa e acabamos com os travamentos nas etapas de revisão e render.",
+    text: "Precisávamos manter After Effects, Premiere e Blender no mesmo fluxo sem criar gargalo entre revisão e render. A especificação trouxe estabilidade para a equipe.",
   },
   {
     name: "Ana Ribeiro",
     role: "Arquiteta, ArquiPlan",
     image: pcRed,
-    text: "Hoje Revit, Enscape e V-Ray rodam com muito mais fluidez. O ganho não foi só velocidade, foi previsibilidade para entregar projeto sem sufoco.",
+    text: "Revit, Enscape e V-Ray passaram a rodar com muito mais consistência. O ganho maior foi previsibilidade para revisar e entregar projeto com segurança.",
   },
   {
     name: "Lucas Silva",
@@ -30,7 +30,7 @@ const testimonials = [
     name: "Marina Costa",
     role: "Designer, PixelForge",
     image: pcOrange,
-    text: "A diferença apareceu no dia a dia: menos espera para export, mais estabilidade com arquivos pesados e uma máquina pronta para crescer com o estúdio.",
+    text: "A diferença apareceu no dia a dia: mais folga para arquivos pesados, menos interrupção no fluxo e uma máquina preparada para crescer com o estúdio.",
   },
 ];
 
@@ -50,8 +50,11 @@ const TestimonialsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
-            O que nossos clientes <span className="gradient-text">dizem</span>
+            Relatos de quem buscava <span className="gradient-text">mais previsibilidade</span>
           </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Depoimentos de operações que precisavam especificar melhor a máquina e reduzir atrito no fluxo de trabalho.
+          </p>
         </motion.div>
 
         <div className="max-w-3xl mx-auto relative">
@@ -69,18 +72,13 @@ const TestimonialsSection = () => {
                   <img
                     src={testimonials[current].image}
                     alt={`Imagem de workstation relacionada ao depoimento de ${testimonials[current].name}`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover saturate-[0.72] contrast-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
                 </div>
 
                 <div className="p-8 sm:p-12 text-center md:text-left">
-                  <div className="flex justify-center md:justify-start gap-1 mb-6">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={20} className="fill-primary text-primary" />
-                    ))}
-                  </div>
                   <p className="text-lg sm:text-xl text-foreground mb-8 leading-relaxed">
                     "{testimonials[current].text}"
                   </p>
