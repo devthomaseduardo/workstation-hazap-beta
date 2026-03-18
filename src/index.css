@@ -15,8 +15,10 @@
     --popover: 240 8% 8%;
     --popover-foreground: 0 0% 95%;
 
-    --primary: 25 100% 50%;
+    --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
+    
+    --hero-bg: 0 0% 6%;
 
     --secondary: 240 7% 12%;
     --secondary-foreground: 0 0% 85%;
@@ -36,10 +38,10 @@
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, #FF8A00, #FF003C);
-    --gradient-glow: 0 0 60px rgba(255, 138, 0, 0.3), 0 0 120px rgba(255, 0, 60, 0.15);
+    --gradient-primary: linear-gradient(135deg, #ff6200, #ff8533);
+    --gradient-glow: 0 0 60px rgba(255, 98, 0, 0.3), 0 0 120px rgba(255, 133, 51, 0.15);
     --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 40px rgba(255, 138, 0, 0.2);
+    --shadow-glow: 0 0 40px rgba(255, 98, 0, 0.2);
 
     --surface-1: 240 10% 4%;
     --surface-2: 240 8% 8%;
@@ -66,14 +68,14 @@
 
 @layer utilities {
   .gradient-text {
-    background: linear-gradient(135deg, #FF8A00, #FF003C);
+    background: linear-gradient(135deg, #ff6200, #ff8533);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .gradient-bg {
-    background: linear-gradient(135deg, #FF8A00, #FF003C);
+    background: linear-gradient(135deg, #ff6200, #ff8533);
   }
 
   .gradient-border {
@@ -88,17 +90,17 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, #FF8A00, #FF003C);
+    background: linear-gradient(135deg, #ff6200, #ff8533);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
 
   .glow-orange {
-    box-shadow: 0 0 40px rgba(255, 138, 0, 0.25), 0 0 80px rgba(255, 0, 60, 0.1);
+    box-shadow: 0 0 40px rgba(255, 98, 0, 0.25), 0 0 80px rgba(255, 133, 51, 0.1);
   }
 
   .text-glow {
-    text-shadow: 0 0 30px rgba(255, 138, 0, 0.5);
+    text-shadow: 0 0 30px rgba(255, 98, 0, 0.5);
   }
 }

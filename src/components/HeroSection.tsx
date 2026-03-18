@@ -1,109 +1,141 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { ChevronRight } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
-import heroImg from "@/assets/hero-pc.jpg";
+import { motion } from "framer-motion";
+import { MessageCircle, ChevronRight, Cpu, Users, Truck } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/5511999999999?text=Olá! Quero entender a workstation ideal para a minha equipe.";
 
+const features = [
+  {
+    icon: Cpu,
+    text: "Otimização real para Revit, V-Ray, SolidWorks e fluxos de IA",
+  },
+  {
+    icon: Users,
+    text: "Consultores que entendem seu fluxo antes de propor qualquer peça",
+  },
+  {
+    icon: Truck,
+    text: "Entrega rápida em todo Brasil + suporte dedicado para empresas",
+  },
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.25, 0.46, 0.45, 0.94],
+    },
+  },
+};
+
 const HeroSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.5], [0.2, 0]);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.6;
-    }
-  }, []);
-
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center pt-16 overflow-hidden bg-background">
-      <motion.div
-        style={{ opacity: glowOpacity }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[720px] w-[720px] rounded-full blur-[140px] gradient-bg"
-      />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/hero-workstation-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
+        {/* Dark overlay for readability */}
+        <div className="absolute inset-0 bg-[#0f0f0f]/85" />
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/60 via-transparent to-[#0f0f0f]" />
+        {/* Orange glow accent */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#ff6200]/5 blur-[120px] rounded-full" />
+      </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            style={{ y: textY }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center lg:text-left"
+      {/* Content */}
+      <div className="container relative z-10 mx-auto px-6 py-24 lg:py-32">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-4xl mx-auto text-center"
+        >
+          {/* Main Headline */}
+          <motion.h1
+            variants={itemVariants}
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-heading leading-tight tracking-tight text-white mb-6"
           >
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading leading-tight mb-6">
-            Reduza atrasos em projetos críticos com{" "}
-            <span className="gradient-text">workstations sob medida</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-xl mb-8 mx-auto lg:mx-0">
-            Especificação consultiva para times de arquitetura, engenharia, criação e IA que precisam de performance previsível, sem retrabalho ou travamentos.
-          </p>
+            <span className="text-balance">
+              Workstations que eliminam gargalos e{" "}
+              <span className="text-[#ff6200]">aceleram a produtividade</span>{" "}
+              da sua equipe
+            </span>
+          </motion.h1>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-3">
+          {/* Subtitle */}
+          <motion.p
+            variants={itemVariants}
+            className="text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto mb-10 leading-relaxed text-pretty"
+          >
+            Consultoria técnica especializada, montagem sob medida e suporte prioritário 
+            para arquitetos, engenheiros e equipes de IA. Entregue projetos mais rápido, sem travamentos.
+          </motion.p>
+
+          {/* Features */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col gap-4 mb-10 max-w-2xl mx-auto"
+          >
+            {features.map((feature, index) => (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                className="flex items-center gap-4 text-left bg-white/[0.03] border border-white/[0.06] rounded-xl px-5 py-4 backdrop-blur-sm"
+              >
+                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#ff6200]/10 border border-[#ff6200]/20 flex items-center justify-center">
+                  <feature.icon className="w-5 h-5 text-[#ff6200]" />
+                </div>
+                <span className="text-neutral-200 text-sm sm:text-base">
+                  {feature.text}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="gradient-bg px-8 py-4 rounded-xl text-primary-foreground font-semibold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 glow-orange"
+              className="inline-flex items-center justify-center gap-2 bg-[#ff6200] hover:bg-[#ff6200]/90 text-white font-semibold text-base sm:text-lg px-8 py-4 rounded-xl transition-all duration-300 shadow-[0_0_40px_rgba(255,98,0,0.25)] hover:shadow-[0_0_60px_rgba(255,98,0,0.35)] hover:-translate-y-0.5"
             >
-              <FaWhatsapp size={20} />
-              Falar com consultor
+              <MessageCircle className="w-5 h-5" />
+              Falar com consultor técnico agora
             </a>
             <a
               href="#profissoes"
-              className="px-8 py-4 rounded-xl font-semibold text-lg border border-border text-foreground hover:bg-secondary transition-colors text-center flex items-center justify-center gap-2"
+              className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold text-base sm:text-lg px-8 py-4 rounded-xl transition-all duration-300 hover:bg-white/5"
             >
               Ver soluções por operação
-              <ChevronRight size={18} />
+              <ChevronRight className="w-5 h-5" />
             </a>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="text-center lg:text-left"
-          >
-            <p className="text-xs text-muted-foreground mt-2">
-              Receba uma recomendação baseada em software, simultaneidade de uso e plano de expansão.
-            </p>
           </motion.div>
         </motion.div>
-
-          <motion.div
-            style={{ y: imgY, scale: imgScale }}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="relative"
-          >
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_rgba(7,10,16,0.45)]">
-              <video
-                className="h-full w-full rounded-2xl object-cover md:object-contain"
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={heroImg}
-                ref={videoRef}
-              >
-                <source src="/media/hero-showcase.mp4" type="video/mp4" />
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-background/75 via-background/10 to-transparent pointer-events-none" />
-            </div>
-          </motion.div>
-        </div>
       </div>
+
+      {/* Bottom fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
     </section>
   );
 };
