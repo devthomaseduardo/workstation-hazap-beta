@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
+import { WHATSAPP_E164 } from "@/lib/constants";
 
-const WHATSAPP_NUMBER = "5519991480117";
+const WHATSAPP_NUMBER = WHATSAPP_E164;
 const DEFAULT_MSG = "Olá! Vim pelo site da Hazap e gostaria de solicitar um atendimento personalizado.";
 const REDIRECT_DELAY = 3000;
 
@@ -36,7 +37,7 @@ const WhatsappRedirect = () => {
 
   return (
     <main
-      className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black to-neutral-900 text-white px-6"
+      className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black to-neutral-900 text-white px-page"
       role="main"
       aria-label="Redirecionamento para atendimento via WhatsApp"
     >
@@ -88,7 +89,7 @@ const WhatsappRedirect = () => {
         </a>
       </section>
 
-      <footer className="fixed bottom-4 left-0 w-full text-center text-xs text-gray-500 z-20 px-4">
+      <footer className="fixed bottom-4 left-0 w-full text-center text-xs text-gray-500 z-20 px-page">
         Atendimento 100% seguro e confidencial · Hazap
       </footer>
     </main>

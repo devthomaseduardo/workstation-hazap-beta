@@ -161,7 +161,6 @@ const ConfigurationExamplesSection = () => {
           viewport={{ once: true }}
           className="mb-20 max-w-3xl sm:mb-24"
         >
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-primary">Simulador técnico</p>
           <h2 className="font-heading text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.02em] text-foreground">
             Pré-configuração por perfil e carga.
           </h2>
@@ -235,7 +234,6 @@ const ConfigurationExamplesSection = () => {
             </div>
 
             <div>
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Output</p>
               <h3 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
                 {simulatorProfiles[profile].label}
               </h3>

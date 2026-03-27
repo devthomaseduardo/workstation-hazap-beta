@@ -5,14 +5,23 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+  }
+
   :root {
-    --background: 0 0% 100%;
+    /* Fundo claro único (equiv. Tailwind zinc-50): secções LP, body, cartões .card-light */
+    --lp-light: #fafafa;
+    --background: 0 0% 98.04%;
     --foreground: 0 0% 4%;
 
-    --card: 0 0% 98%;
+    --card: 0 0% 98.04%;
     --card-foreground: 0 0% 10%;
 
-    --popover: 0 0% 98%;
+    --popover: 0 0% 98.04%;
     --popover-foreground: 0 0% 10%;
 
     --primary: 23 100% 50%;
@@ -41,12 +50,35 @@
     --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.08);
     --shadow-glow: 0 0 40px rgba(255, 138, 0, 0.18);
 
-    --surface-1: 0 0% 100%;
+    --surface-1: 0 0% 98.04%;
     --surface-2: 0 0% 97%;
     --surface-3: 0 0% 94%;
+
+    /* Margem horizontal unificada (viewport): 1rem ≈ px-4 → xl ≈ px-14 */
+    --page-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --page-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --page-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    :root {
+      --page-inline: 3.5rem;
+    }
   }
 
   .dark {
+    /* Faixas claras da landing continuam #fafafa; token evita mistura com outro “branco” */
+    --lp-light: #fafafa;
     --background: 0 0% 4%;
     --foreground: 0 0% 100%;
 
@@ -91,6 +123,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   * {
@@ -98,10 +138,30 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply text-foreground font-body antialiased;
+    background-color: var(--lp-light);
     position: relative;
     min-height: 100vh;
     isolation: isolate;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  #root {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #root::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -110,6 +170,32 @@
 }
 
 @layer utilities {
+  /** Oculta barra de rolagem mantendo scroll (Firefox / IE legacy / WebKit) */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .bg-lp-light {
+    background-color: var(--lp-light);
+  }
+
+  .px-page {
+    padding-left: var(--page-inline);
+    padding-right: var(--page-inline);
+  }
+
+  .mx-page {
+    margin-left: var(--page-inline);
+    margin-right: var(--page-inline);
+  }
+
   .gradient-text {
     background: linear-gradient(135deg, #ff6200, #e65c00);
     -webkit-background-clip: text;
@@ -215,18 +301,20 @@
     font-family: var(--font-heading, sans-serif);
   }
 
+  /* Mesmo plano que secções claras (`--lp-light`) */
   .card-light {
     position: relative;
-    background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.07);
+    background: var(--lp-light);
+    border: none;
     border-radius: 1.25rem;
     overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .card-light:hover {
     transform: scale(1.02);
-    box-shadow: 0 0 32px rgba(255, 98, 0, 0.10), 0 4px 24px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 0 24px rgba(255, 98, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.06);
   }
 
   .card-light .card-number {

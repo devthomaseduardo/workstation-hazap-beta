@@ -2,10 +2,10 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import DecisionSection from "@/components/DecisionSection";
 import PainPointsSection from "@/components/PainPointsSection";
-import DifferentialsSection from "@/components/DifferentialsSection";
 import ProfessionsSection from "@/components/ProfessionsSection";
-import CTABanner from "@/components/CTABanner";
 import BenchmarkSection from "@/components/BenchmarkSection";
+import AcademicAuthoritySection from "@/components/AcademicAuthoritySection";
+import ClientsCarousel from "@/components/ClientsCarousel";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
 import FinalCTASection from "@/components/FinalCTASection";
@@ -18,17 +18,17 @@ const Index = () => (
 
     <HeroSection />
 
-    <DecisionSection />
-
     <ProfessionsSection />
-
-    <DifferentialsSection />
 
     <PainPointsSection />
 
-    <CTABanner />
+    <DecisionSection />
+
+    <ClientsCarousel />
 
     <BenchmarkSection />
+
+    <AcademicAuthoritySection />
 
     <TestimonialsSection />
 

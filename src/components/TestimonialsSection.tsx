@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Marquee } from "./ui/Marquee";
 import SectionWrapper from "./SectionWrapper";
 import { fadeUp } from "@/lib/constants";
+import { LP_BG_LIGHT, LP_GRADIENT_MARQUEE_L, LP_GRADIENT_MARQUEE_R, LP_SECTION_Y } from "@/lib/lp-ui";
 
 const reviews = [
   {
@@ -133,7 +134,7 @@ const ReviewCard = ({
 }) => (
   <figure
     className={cn(
-      "card-light relative h-full cursor-pointer overflow-hidden p-5 transition-all",
+      "card-light relative h-full cursor-pointer overflow-hidden p-4 transition-all sm:p-5",
       className ?? "mx-auto w-full max-w-sm",
     )}
   >
@@ -158,44 +159,58 @@ const socialProofStats = [
 ];
 
 const TestimonialsSection = () => (
-  <SectionWrapper number="08" id="depoimentos" className="overflow-hidden bg-zinc-50 py-16 sm:py-20">
-    <div className="mx-auto max-w-6xl px-6 sm:px-10">
-      <motion.div {...fadeUp} className="mb-10 max-w-3xl text-center mx-auto sm:mb-12">
-        <h2 className="font-heading text-3xl font-extrabold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-5xl">
-          Quem já evoluiu a operação com a{" "}
+  <SectionWrapper
+    number="08"
+    id="depoimentos"
+    className={`overflow-x-clip ${LP_BG_LIGHT} ${LP_SECTION_Y}`}
+  >
+    <div className="w-full px-page">
+      <motion.div {...fadeUp} className="mx-auto mb-4 w-full max-w-none text-center sm:mb-5">
+        <h2 className="font-heading flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-2xl font-extrabold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-4xl lg:text-5xl">
+          <span>Quem já evoluiu a operação com a</span>
           <span className="gradient-text">Hazap</span>
         </h2>
-        <p className="mt-5 text-base leading-relaxed text-zinc-500">
+        <p className="mt-2 text-xs leading-snug text-zinc-500 sm:mt-3 sm:text-base sm:leading-relaxed">
           Relatos reais de profissionais que precisavam de mais estabilidade, velocidade e previsibilidade.
         </p>
       </motion.div>
 
       <motion.div
         {...fadeUp}
-        className="mb-12 flex flex-wrap items-center justify-center gap-8 sm:mb-14 sm:gap-14"
+        className="mb-6 grid grid-cols-2 gap-4 sm:mb-7 sm:flex sm:flex-wrap sm:justify-center sm:gap-6 md:gap-8"
       >
         {socialProofStats.map((s) => (
-          <div key={s.value} className="flex flex-col items-center text-center">
-            <span className="font-heading text-3xl font-extrabold text-primary sm:text-4xl">{s.value}</span>
-            <span className="mt-1 max-w-[130px] text-xs leading-snug text-zinc-500 sm:text-sm">{s.label}</span>
+          <div key={s.value} className="flex flex-col items-center text-center sm:min-w-[7rem]">
+            <span className="font-heading text-2xl font-extrabold text-primary sm:text-3xl md:text-4xl">{s.value}</span>
+            <span className="mt-1 max-w-[9.5rem] px-1 text-[11px] leading-snug text-zinc-500 sm:max-w-[130px] sm:text-xs md:text-sm">
+              {s.label}
+            </span>
           </div>
         ))}
       </motion.div>
     </div>
 
-    <div className="relative space-y-4 overflow-hidden">
+    <div className="relative space-y-3 overflow-hidden">
       <Marquee pauseOnHover className="[--duration:22s]">
         {firstRow.map((review) => (
-          <ReviewCard key={`marquee-1-${review.name}`} {...review} className="w-72 shrink-0" />
+          <ReviewCard
+            key={`marquee-1-${review.name}`}
+            {...review}
+            className="w-[min(18rem,calc(100vw-2.5rem))] shrink-0 sm:w-72"
+          />
         ))}
       </Marquee>
       <Marquee reverse pauseOnHover className="[--duration:22s]">
         {secondRow.map((review) => (
-          <ReviewCard key={`marquee-2-${review.name}`} {...review} className="w-72 shrink-0" />
+          <ReviewCard
+            key={`marquee-2-${review.name}`}
+            {...review}
+            className="w-[min(18rem,calc(100vw-2.5rem))] shrink-0 sm:w-72"
+          />
         ))}
       </Marquee>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-zinc-50 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-zinc-50 to-transparent" />
+      <div className={`pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 md:w-28 ${LP_GRADIENT_MARQUEE_L}`} />
+      <div className={`pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 md:w-28 ${LP_GRADIENT_MARQUEE_R}`} />
     </div>
   </SectionWrapper>
 );

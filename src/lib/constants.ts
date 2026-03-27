@@ -1,3 +1,6 @@
+/** Número oficial Hazap (E.164, sem +). Usado em `WhatsappRedirect` e como referência única. */
+export const WHATSAPP_E164 = "5519991480117";
+
 const WA_REDIRECT = "/#/whatsapp";
 
 export const WHATSAPP_URL =
@@ -5,9 +8,16 @@ export const WHATSAPP_URL =
     "Olá! Quero um diagnóstico técnico da minha operação (workstation Hazap).",
   )}`;
 
+/** CTA por perfil profissional (slider de profissões). */
 export const WHATSAPP_PROFILE_URL = (profile: string) =>
   `${WA_REDIRECT}?msg=${encodeURIComponent(
-    `Olá! Quero orientação sobre workstation para ${profile}.`,
+    `Olá! Gostaria de saber mais sobre a workstation ideal para ${profile}.`,
+  )}`;
+
+/** CTA por cenário do benchmark (mensagem específica ao contexto de uso). */
+export const WHATSAPP_BENCHMARK_URL = (scenarioLabel: string) =>
+  `${WA_REDIRECT}?msg=${encodeURIComponent(
+    `Olá! Gostaria de saber mais sobre a workstation ideal para ${scenarioLabel}.`,
   )}`;
 
 export const buildWhatsappRedirect = (msg: string) =>

@@ -29,7 +29,6 @@ const CustomWorkstationSection = () => (
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-primary">Diagnóstico</p>
           <h2 className="font-heading text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.02em] text-foreground">
             Especificação <span className="gradient-text">para cada operação</span>
           </h2>

@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Site institucional da [Hazap](https://hazap.com.br) — workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, com roteamento por hash (compatível com hospedagem estática), tema escuro e integração com WhatsApp.
+Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, com roteamento por hash (compatível com hospedagem estática), tema escuro e integração com WhatsApp.
 
 ## Propósito
 
@@ -82,4 +82,4 @@ O servidor de desenvolvimento usa a porta **8080** (ver `vite.config.ts`).
 
 ## Licença
 
-Projeto privado — uso restrito à organização Hazap.
+Projeto privado: uso restrito à organização Hazap.

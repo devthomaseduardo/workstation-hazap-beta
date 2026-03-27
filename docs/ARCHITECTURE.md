@@ -1,4 +1,4 @@
-# Arquitetura — Hazap Nexus
+# Arquitetura: Hazap Nexus
 
 ## Visão geral
 

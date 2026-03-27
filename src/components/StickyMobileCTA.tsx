@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
+import { LpPrimaryCta } from "@/components/lp/LpPrimaryCta";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 const StickyMobileCTA = () => {
@@ -28,16 +29,15 @@ const StickyMobileCTA = () => {
             className="pointer-events-none absolute -top-10 inset-x-0 h-10 bg-gradient-to-t from-background to-transparent"
             aria-hidden
           />
-          <div className="bg-background/95 px-4 pb-5 pt-3 backdrop-blur-xl" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-            <motion.a
-              href={WHATSAPP_URL}
-              whileTap={{ scale: 0.97 }}
-              className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/25 transition-shadow hover:shadow-primary/45"
-            >
-              <FaWhatsapp className="h-5 w-5 shrink-0" aria-hidden />
-              <span>Falar com especialista</span>
-            </motion.a>
-            <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
+          <div
+            className="bg-[#050505]/95 px-page pb-4 pt-2.5 backdrop-blur-xl"
+            style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+          >
+            <LpPrimaryCta href={WHATSAPP_URL}>
+              <FaWhatsapp className="h-[1.15em] w-[1.15em] shrink-0 sm:h-5 sm:w-5" aria-hidden />
+              Falar com especialista agora
+            </LpPrimaryCta>
+            <p className="mt-1.5 text-center text-[10px] leading-snug text-zinc-500">
               Resposta rápida · Sem compromisso
             </p>
           </div>

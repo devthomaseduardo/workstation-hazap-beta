@@ -5,35 +5,30 @@ import { WHATSAPP_URL } from "@/lib/constants";
 const pcs = [
   {
     image: "/pcs/pc-preto-hazap.png",
-    tag: "Performance",
     title: "Construída para aguentar",
     desc: "Carga máxima, dia após dia. Componentes selecionados para operação profissional contínua.",
     size: "large",
   },
   {
     image: "/pcs/pc-branco-hexagonal.png",
-    tag: "Design & Engenharia",
     title: "Forma e função no mesmo nível",
     desc: "Estética premium sem abrir mão de performance real.",
     size: "small",
   },
   {
     image: "/pcs/pc-laranja-hazap.png",
-    tag: "Identidade",
     title: "Com a sua cara",
     desc: "Personalização visual alinhada à identidade do seu studio ou empresa.",
     size: "small",
   },
   {
     image: "/pcs/pc-interno-azul.png",
-    tag: "Hardware",
     title: "Dentro do que importa",
     desc: "GeForce RTX, cooling líquido e cabos gerenciados. Tudo especificado para o seu workload.",
     size: "medium",
   },
   {
     image: "/pcs/pc-branco-hexagonal-2.png",
-    tag: "Premium",
     title: "Quando a vitrine também é o produto",
     desc: "Torre de vidro temperado. Presença que comunica antes mesmo de ligar.",
     size: "medium",
@@ -79,9 +74,6 @@ const ShowcaseSection = () => (
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           <div className="absolute bottom-0 left-0 p-5 sm:p-7">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
-              {pcs[0].tag}
-            </span>
             <h3 className="font-heading text-xl font-bold text-white sm:text-2xl">{pcs[0].title}</h3>
             <p className="mt-1.5 max-w-sm text-sm text-zinc-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               {pcs[0].desc}
@@ -105,9 +97,6 @@ const ShowcaseSection = () => (
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
             <div className="absolute bottom-0 left-0 p-4">
-              <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.25em] text-primary">
-                {pc.tag}
-              </span>
               <h3 className="font-heading text-sm font-bold leading-snug text-white sm:text-base">
                 {pc.title}
               </h3>
@@ -131,9 +120,6 @@ const ShowcaseSection = () => (
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
             <div className="absolute bottom-0 left-0 p-5">
-              <span className="mb-1.5 block text-[9px] font-bold uppercase tracking-[0.25em] text-primary">
-                {pc.tag}
-              </span>
               <h3 className="font-heading text-base font-bold text-white sm:text-lg">{pc.title}</h3>
               <p className="mt-1 text-xs leading-relaxed text-zinc-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:text-sm">
                 {pc.desc}

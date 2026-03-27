@@ -2,7 +2,7 @@
   "name": "hazap-nexus",
   "private": true,
   "version": "0.0.0",
-  "description": "Landing page institucional Hazap — workstations de alta performance (React, Vite, TypeScript).",
+  "description": "Landing page institucional Hazap: workstations de alta performance (React, Vite, TypeScript).",
   "keywords": [
     "hazap",
     "workstation",

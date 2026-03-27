@@ -29,7 +29,6 @@ const SolutionSection = () => (
         transition={{ duration: 0.45 }}
         className="mb-24 sm:mb-32"
       >
-        <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-primary">Como a Hazap trabalha</p>
         <h2 className="font-heading text-[clamp(1.75rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-foreground">
           Engenharia de workstation, não vitrine de peças.
         </h2>

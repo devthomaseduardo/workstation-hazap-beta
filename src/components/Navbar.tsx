@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { LpPrimaryCta } from "@/components/lp/LpPrimaryCta";
+import { lpPrimaryCtaClass } from "@/lib/lp-ui";
 
 const WHATSAPP_URL = `/#/whatsapp?msg=${encodeURIComponent("Olá! Vim pelo site da Hazap e quero fazer meu diagnóstico técnico gratuito.")}`;
 
@@ -40,11 +43,11 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed left-1/2 -translate-x-1/2 top-4 z-50 w-[95%] max-w-4xl rounded-full border border-white/10 bg-black/60 backdrop-blur-xl transition-all duration-300 ease-out will-change-transform shadow-2xl ${
-        hidden ? "-translate-y-[150%] pointer-events-none" : "translate-y-0"
+      className={`fixed left-1/2 top-3 z-50 w-[min(95vw,56rem)] max-w-[100%] -translate-x-1/2 rounded-full border border-white/10 bg-[#050505]/60 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out will-change-transform sm:top-4 ${
+        hidden ? "pointer-events-none -translate-y-[150%]" : "translate-y-0"
       }`}
     >
-      <div className="flex h-14 items-center justify-between px-6">
+      <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-6">
         <a href="#" className="flex items-center">
           <img src="/logos/logo-hazap-nova.png" alt="Hazap" className="h-10 w-auto" />
         </a>
@@ -64,18 +67,21 @@ const Navbar = () => {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href={WHATSAPP_URL}
-            className="inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-primary/45 hover:scale-105 active:scale-95"
+            className={cn(
+              lpPrimaryCtaClass({ fullWidth: false, density: "nav" }),
+              "hover:scale-105 active:scale-95",
+            )}
           >
-            <span>Diagnóstico em</span>
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wide">2 min</span>
+            Falar com especialista agora
           </a>
         </div>
 
         <button
           type="button"
-          className="text-white md:hidden"
+          className="-mr-1 flex min-h-[44px] min-w-[44px] items-center justify-center text-white md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
+          {...(open ? { "aria-expanded": "true" as const } : { "aria-expanded": "false" as const })}
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -87,28 +93,26 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden rounded-b-[2rem] bg-black/90 md:hidden"
+            className="overflow-hidden rounded-b-[2rem] bg-[#050505]/90 md:hidden"
           >
-            <div className="flex flex-col gap-4 p-6">
+            <div className="flex flex-col gap-1 p-4 sm:p-6">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-white/60 transition-colors hover:text-white"
+                  className="flex min-h-[48px] items-center rounded-xl px-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {link.label}
                 </a>
               ))}
-              <a
+              <LpPrimaryCta
                 href={WHATSAPP_URL}
-                className="inline-flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/25 transition-shadow hover:shadow-primary/45"
+                className="w-full justify-center"
+                onClick={() => setOpen(false)}
               >
-                <span>Diagnóstico em</span>
-                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold tracking-wide">
-                  2 min
-                </span>
-              </a>
+                Falar com especialista agora
+              </LpPrimaryCta>
             </div>
           </motion.div>
         )}
