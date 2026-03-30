@@ -8,7 +8,7 @@ O build **por defeito** usa **`base: "/"`**, adequado a `https://teu-projeto.ver
 
 1. Liga o repositório na Vercel (Framework Preset: **Vite**, Output: **`dist`**).
 2. Garante que **não** há variável de ambiente `VITE_BASE_PATH` definida para builds na raiz (ou deixa vazia).
-3. O ficheiro **`vercel.json`** já inclui **rewrites** para entregar `index.html` nas rotas da SPA (o pedido continua a servir ficheiros estáticos existentes em `dist/` primeiro).
+3. O ficheiro **`vercel.json`** usa um rewrite que **não** cobre `/assets/`, `/logos/`, etc., para o JavaScript e CSS **nunca** serem substituídos por `index.html` (evita o erro *Expected a JavaScript module… MIME type text/html*). O `index.html` em cache a pedir um chunk antigo (`index-XXXX.js` que já não existe) também provoca o mesmo sintoma: faz **redeploy** e **hard refresh** (ou purga de cache na Vercel).
 
 **Subpasta só na Vercel:** não é o caso típico; se um dia precisares de `dominio.com/workstation` na mesma app, define `VITE_BASE_PATH=workstation` e configura o projeto para publicar essa app nesse caminho (ou usa outro projeto / reverse proxy).
 
