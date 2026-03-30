@@ -11,6 +11,10 @@ O **`npm run build`** usa **`base: "/"`**. Os ficheiros em `dist/` referenciam `
 
 Para **subpasta no domínio**, o HTML tem de pedir `/workstation/assets/...`: usa **`npm run build:subpath`** antes de compactar o `dist/` e enviar para o painel.
 
+### Build na Vercel falha com `vite: not found` ou `sh: vite: not found`
+
+Em produção o `npm ci` pode **omitir** `devDependencies` (onde está o Vite). O `vercel.json` define **`npm ci --legacy-peer-deps --include=dev`** para o build encontrar o CLI do Vite.
+
 ---
 
 ## Vercel (recomendado para o cliente)

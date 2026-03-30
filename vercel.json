@@ -2,7 +2,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm install --legacy-peer-deps",
+  "installCommand": "npm ci --legacy-peer-deps --include=dev",
   "rewrites": [
     {
       "source": "/((?!assets/|logos/|pcs/|media/|software/|favicon\\.ico|favicon\\.png|robots\\.txt|og-image\\.png|logo-hazap\\.png).*)",
