@@ -24,11 +24,11 @@ const Index = () => (
 
     <DecisionSection />
 
-    <ClientsCarousel />
-
     <BenchmarkSection />
 
     <AcademicAuthoritySection />
+
+    <ClientsCarousel />
 
     <TestimonialsSection />
 
