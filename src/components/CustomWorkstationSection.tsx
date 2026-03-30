@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import pcOrange from "@/assets/pc-orange.jpg";
 import SectionWrapper from "./SectionWrapper";
+import { buildWhatsappRedirect } from "@/lib/constants";
 
-const WHATSAPP_URL = `/#/whatsapp?msg=${encodeURIComponent("Olá! Quero solicitar um diagnóstico técnico personalizado para minha operação.")}`;
+const WHATSAPP_URL = buildWhatsappRedirect(
+  "Olá! Quero solicitar um diagnóstico técnico personalizado para minha operação.",
+);
 
 const decisionFactors = [
   "Quais softwares e plugins precisam rodar ao mesmo tempo",

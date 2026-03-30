@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { LpPrimaryCta } from "@/components/lp/LpPrimaryCta";
 import { LP_BG_DARK, LP_GRADIENT_FADE_L } from "@/lib/lp-ui";
+import { publicUrl } from "@/lib/publicUrl";
 
 const HeroSection = () => {
   const ref = useRef<HTMLElement>(null);
@@ -69,7 +70,7 @@ const HeroSection = () => {
           style={{ scale: imgScale }}
         >
           <img
-            src="/pcs/pc-vermelho.png"
+            src={publicUrl("/pcs/pc-vermelho.png")}
             alt="Workstation profissional Hazap"
             className="w-full object-contain lg:h-full lg:object-center"
             loading="eager"

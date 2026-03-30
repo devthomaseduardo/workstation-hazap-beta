@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
+import { buildWhatsappRedirect } from "@/lib/constants";
 
 const HUB = { id: "campinas", label: "Campinas", x: 271, y: 280, isHub: true };
 
@@ -157,7 +158,9 @@ export default function MapSection() {
 
               <div className="mt-8">
                 <a
-                  href={`/#/whatsapp?msg=${encodeURIComponent("Olá! Quero validar minha workstation com base na logística da Hazap em Campinas/SP.")}`}
+                  href={buildWhatsappRedirect(
+                    "Olá! Quero validar minha workstation com base na logística da Hazap em Campinas/SP.",
+                  )}
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 font-semibold text-primary-foreground hover:bg-primary/90"
                 >
                   <FaWhatsapp size={18} aria-hidden />

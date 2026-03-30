@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_E164 } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 
 const WHATSAPP_NUMBER = WHATSAPP_E164;
 const DEFAULT_MSG = "Olá! Vim pelo site da Hazap e gostaria de solicitar um atendimento personalizado.";
@@ -47,7 +48,7 @@ const WhatsappRedirect = () => {
 
       <section className="flex flex-col items-center text-center max-w-md space-y-8 mt-14">
         <img
-          src="/logos/logo-hazap-nova.png"
+          src={publicUrl("/logos/logo-hazap-nova.png")}
           alt="Hazap"
           className="w-24 h-24 object-contain animate-bounce"
           loading="eager"

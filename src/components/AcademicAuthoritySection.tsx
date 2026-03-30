@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { GraduationCap, ArrowUpRight, ShieldCheck, Globe, Users, Zap } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { buildWhatsappRedirect } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 import { LP_BG_DARK } from "@/lib/lp-ui";
 
 /** Altura fixa ≈ 3 instituições visíveis; o resto só por rolagem */
@@ -218,7 +219,7 @@ const AcademicAuthoritySection = () => {
                         >
                           {inst.logo ? (
                             <img
-                              src={inst.logo}
+                              src={publicUrl(inst.logo)}
                               alt=""
                               className="h-full w-full object-contain"
                               loading="lazy"

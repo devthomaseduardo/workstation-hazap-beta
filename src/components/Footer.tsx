@@ -1,14 +1,13 @@
 import { ArrowUp } from "lucide-react";
 import { LP_BG_DARK } from "@/lib/lp-ui";
-
-const logo = "/logos/logo-texto-branco.png";
+import { publicUrl } from "@/lib/publicUrl";
 
 const Footer = () => (
   <footer className={`${LP_BG_DARK} overflow-x-clip py-6 sm:py-8`}>
     <div className="mx-auto w-full max-w-7xl px-page">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <img src={logo} alt="Hazap" className="h-8 w-auto sm:h-9" />
+          <img src={publicUrl("/logos/logo-texto-branco.png")} alt="Hazap" className="h-8 w-auto sm:h-9" />
           <p className="text-xs text-zinc-500 sm:text-sm">Campinas - SP</p>
         </div>
 

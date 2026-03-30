@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 
 const pcs = [
   {
@@ -68,7 +69,7 @@ const ShowcaseSection = () => (
           className="group relative col-span-2 overflow-hidden rounded-2xl lg:col-span-2"
         >
           <img
-            src={pcs[0].image}
+            src={publicUrl(pcs[0].image)}
             alt={pcs[0].title}
             className="h-[280px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03] sm:h-[360px] lg:h-[440px]"
           />
@@ -91,7 +92,7 @@ const ShowcaseSection = () => (
             className="group relative overflow-hidden rounded-2xl"
           >
             <img
-              src={pc.image}
+              src={publicUrl(pc.image)}
               alt={pc.title}
               className="h-[180px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] sm:h-[210px] lg:h-[210px]"
             />
@@ -114,7 +115,7 @@ const ShowcaseSection = () => (
             className="group relative overflow-hidden rounded-2xl"
           >
             <img
-              src={pc.image}
+              src={publicUrl(pc.image)}
               alt={pc.title}
               className="h-[200px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] sm:h-[240px] lg:h-[260px]"
             />

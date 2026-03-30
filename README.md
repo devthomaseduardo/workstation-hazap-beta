@@ -5,7 +5,9 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, com roteamento por hash (compatível com hospedagem estática), tema escuro e integração com WhatsApp.
+Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, servida em subpasta (**`/workstation/`** por defeito — ex.: `hazap.com.br/workstation/`), com `BrowserRouter`, tema escuro e integração com WhatsApp.
+
+**Deploy:** ver o guia passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md) (zip de `dist/`, fallback para `index.html`, variável `VITE_BASE_PATH`).
 
 ## Propósito
 
@@ -18,7 +20,7 @@ Apresentar a proposta de valor da Hazap (consultoria técnica, montagem sob medi
 | **Landing em página única** | Fluxo de seções otimizado para narrativa comercial (hero, decisão, profissões, diferenciais, dores, CTA, benchmark, depoimentos, FAQ, fechamento). |
 | **Navegação** | Barra fixa com âncoras (`#solucoes`, `#produtos`, `#trust`, `#faq`), menu mobile e ocultação ao scroll. |
 | **Tema** | Modo escuro padrão com `next-themes`, persistência em `localStorage` (`hazap-theme`). |
-| **WhatsApp** | URLs centralizadas em `src/lib/constants.ts` com mensagens por contexto; rota `/#/whatsapp` com contagem regressiva e redirecionamento para `wa.me`. |
+| **WhatsApp** | URLs centralizadas em `src/lib/constants.ts` com mensagens por contexto; rota `/workstation/whatsapp` (relativa ao `base` do Vite) com contagem regressiva e redirecionamento para `wa.me`. |
 | **Acessibilidade e SEO** | Metadados Open Graph e Twitter Card em `index.html`, `robots.txt`, conteúdo em português (pt-BR). |
 | **Animações** | Framer Motion em seções-chave; utilitários de animação em `src/lib/constants.ts` (`fadeUp`). |
 | **Componentes de apoio** | Biblioteca UI (Radix + shadcn), gráficos (Recharts), carrosséis (Embla), globo/mapa estilizado (`Globe3D`, `MapSection`) para reutilização em outras páginas. |
@@ -35,7 +37,7 @@ Apresentar a proposta de valor da Hazap (consultoria técnica, montagem sob medi
 | **Build** | Vite 8 |
 | **Estilo** | Tailwind CSS 3, PostCSS, Autoprefixer |
 | **Componentes** | Radix UI, shadcn/ui (padrão), class-variance-authority, tailwind-merge |
-| **Roteamento** | react-router-dom (HashRouter) |
+| **Roteamento** | react-router-dom (`BrowserRouter` + `basename` alinhado a `import.meta.env.BASE_URL`) |
 | **Estado / dados** | TanStack Query (React Query) |
 | **Formulários** | react-hook-form, Zod, @hookform/resolvers |
 | **Animação** | Framer Motion |

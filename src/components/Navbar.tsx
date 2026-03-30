@@ -4,8 +4,8 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LpPrimaryCta } from "@/components/lp/LpPrimaryCta";
 import { lpPrimaryCtaClass } from "@/lib/lp-ui";
-
-const WHATSAPP_URL = `/#/whatsapp?msg=${encodeURIComponent("Olá! Vim pelo site da Hazap e quero fazer meu diagnóstico técnico gratuito.")}`;
+import { WHATSAPP_NAVBAR_URL } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 
 const navLinks = [
   { label: "Workstations", href: "#solucoes" },
@@ -48,8 +48,8 @@ const Navbar = () => {
       }`}
     >
       <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-6">
-        <a href="#" className="flex items-center">
-          <img src="/logos/logo-hazap-nova.png" alt="Hazap" className="h-10 w-auto" />
+        <a href={import.meta.env.BASE_URL} className="flex items-center">
+          <img src={publicUrl("/logos/logo-hazap-nova.png")} alt="Hazap" className="h-10 w-auto" />
         </a>
 
         <div className="hidden items-center justify-center gap-8 md:flex">
@@ -66,7 +66,7 @@ const Navbar = () => {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href={WHATSAPP_URL}
+            href={WHATSAPP_NAVBAR_URL}
             className={cn(
               lpPrimaryCtaClass({ fullWidth: false, density: "nav" }),
               "hover:scale-105 active:scale-95",
@@ -107,7 +107,7 @@ const Navbar = () => {
                 </a>
               ))}
               <LpPrimaryCta
-                href={WHATSAPP_URL}
+                href={WHATSAPP_NAVBAR_URL}
                 className="w-full justify-center"
                 onClick={() => setOpen(false)}
               >

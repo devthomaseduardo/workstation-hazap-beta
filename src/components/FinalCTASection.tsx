@@ -4,6 +4,7 @@ import { LpPrimaryCta } from "@/components/lp/LpPrimaryCta";
 import { LP_BG_DARK, LP_GRADIENT_VIDEO_VIGNETTE, LP_SECTION_Y } from "@/lib/lp-ui";
 import SectionWrapper from "./SectionWrapper";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 
 const FinalCTASection = () => (
   <SectionWrapper number="13" className="py-0" showNumber={false}>
@@ -19,7 +20,7 @@ const FinalCTASection = () => (
           (e.target as HTMLVideoElement).playbackRate = 0.4;
         }}
       >
-        <source src="/media/video-hero.mp4" type="video/mp4" />
+        <source src={publicUrl("/media/video-hero.mp4")} type="video/mp4" />
       </video>
 
       <div className={`absolute inset-0 ${LP_GRADIENT_VIDEO_VIGNETTE}`} aria-hidden />

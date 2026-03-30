@@ -14,7 +14,7 @@ flowchart TB
   end
   subgraph app [Aplicação]
     App[App.tsx]
-    Router[HashRouter]
+    Router[BrowserRouter]
     Pages[Pages]
   end
   subgraph shared [Compartilhado]
@@ -37,7 +37,7 @@ Orquestra provedores globais:
 - **QueryClientProvider**: cliente TanStack Query para eventual busca de dados.
 - **TooltipProvider**: tooltips Radix.
 - **Toaster** / **Sonner**: notificações.
-- **HashRouter**: rotas sem dependência de servidor para histórico HTML5 em deploy estático.
+- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (definido pelo `base` em `vite.config.ts`, por defeito `/workstation/`).
 
 ### Rotas
 
@@ -47,7 +47,7 @@ Orquestra provedores globais:
 | `/whatsapp` | `pages/WhatsappRedirect.tsx` | Intermediário antes do WhatsApp |
 | `*` | `pages/NotFound.tsx` | 404 |
 
-Com HashRouter, as URLs públicas ficam no formato `https://domínio/#/caminho`.
+URLs públicas ficam no formato `https://hazap.com.br/workstation/` e `https://hazap.com.br/workstation/whatsapp`. O servidor deve devolver `index.html` para rotas filhas (fallback SPA); ver `docs/DEPLOY.md`.
 
 ### Página inicial (`Index.tsx`)
 
@@ -59,7 +59,7 @@ Componentes no estilo **shadcn/ui**: primitivos Radix, variantes com `class-vari
 
 ### Constantes e integrações (`src/lib/constants.ts`)
 
-- Prefixo de redirecionamento WhatsApp (`/#/whatsapp`).
+- URLs de redirecionamento WhatsApp com `import.meta.env.BASE_URL` + `whatsapp?msg=...` (sem hash).
 - Funções para montar URLs com mensagens codificadas.
 - Variante de animação Framer Motion reutilizável (`fadeUp`).
 
@@ -75,7 +75,7 @@ Alguns módulos existem para reutilização ou evolução futura da página e **
 
 | Decisão | Motivo |
 |---------|--------|
-| **HashRouter** | Deploy como site estático com fallback único; evita 404 em rotas profundas sem configuração extra no servidor (além do que a Vercel já faz para SPA). |
+| **BrowserRouter + `base` Vite** | URLs limpas em subpasta (`/workstation/`); exige fallback para `index.html` no servidor (documentado em `docs/DEPLOY.md`). |
 | **Tema fixo escuro por padrão** | Alinhamento visual da marca na landing. |
 | **WhatsApp via rota interna** | Permite mensagem customizada por query `msg` e UX de espera antes de abrir o app. |
 

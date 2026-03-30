@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import SectionWrapper from "./SectionWrapper";
+import { buildWhatsappRedirect } from "@/lib/constants";
 import pcWhite from "@/assets/pc-white.jpg";
 import pcRed from "@/assets/pc-red.jpg";
 import pcOrange from "@/assets/pc-orange.jpg";
@@ -147,10 +148,9 @@ const ConfigurationExamplesSection = () => {
 
   const recommendation = simulatorProfiles[profile].recommendations[level];
 
-  const whatsappMessage = encodeURIComponent(
-    `Olá! Quero uma recomendação inicial de workstation para ${simulatorProfiles[profile].label}, no perfil ${recommendationLevels[level]}.`
+  const whatsappRedirectUrl = buildWhatsappRedirect(
+    `Olá! Quero uma recomendação inicial de workstation para ${simulatorProfiles[profile].label}, no perfil ${recommendationLevels[level]}.`,
   );
-  const whatsappRedirectUrl = `/#/whatsapp?msg=${whatsappMessage}`;
 
   return (
     <SectionWrapper number="04" id="configuracoes" className="border-t border-border/60 bg-background py-28 sm:py-36 lg:py-40">

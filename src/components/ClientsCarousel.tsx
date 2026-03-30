@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/constants";
 import { LP_BG_LIGHT, LP_GRADIENT_MARQUEE_L, LP_GRADIENT_MARQUEE_R, LP_SECTION_Y } from "@/lib/lp-ui";
 import { cn } from "@/lib/utils";
+import { publicUrl } from "@/lib/publicUrl";
 
 /** Repete marcas para o loop do marquee parecer contínuo. */
 function repeatItems<T>(items: T[], times: number): T[] {
@@ -20,7 +21,7 @@ const BrandStrip: FC<{ name: string; logo: string; href?: string }> = ({ name, l
     <>
       {logo ? (
         <img
-          src={logo}
+          src={publicUrl(logo)}
           alt=""
           aria-hidden
           className="h-7 w-auto max-w-[100px] object-contain opacity-[0.72] saturate-[0.85] transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:saturate-100 sm:h-8 sm:max-w-[116px] md:h-9 md:max-w-[132px]"

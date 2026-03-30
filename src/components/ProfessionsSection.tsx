@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Cpu, HardDrive, MemoryStick, MonitorDot, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { WHATSAPP_PROFILE_URL } from "@/lib/constants";
+import { publicUrl } from "@/lib/publicUrl";
 import { LP_BG_DARK, LP_SECTION_Y } from "@/lib/lp-ui";
 
 const specIcon = (part: string) => {
@@ -197,7 +198,7 @@ export function Professions() {
                     type="button"
                     aria-label={`Ampliar imagem do perfil ${item.title}`}
                     className="group relative isolate block aspect-[3/4] max-h-[min(78dvh,520px)] w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-2xl sm:max-h-[min(82dvh,580px)] sm:rounded-[2rem] md:rounded-[2.5rem] lg:max-h-[min(85dvh,640px)]"
-                    onClick={() => setLightbox({ src: item.image, alt: item.title })}
+                    onClick={() => setLightbox({ src: publicUrl(item.image), alt: item.title })}
                   >
                     <div
                       className="pointer-events-none absolute inset-0 z-0 scale-75 rounded-full bg-[#FF5A00]/10 blur-[100px] transition-colors group-hover:bg-[#FF5A00]/20"
@@ -205,7 +206,7 @@ export function Professions() {
                     />
                     <motion.img
                       layoutId={`img-${item.title}`}
-                      src={item.image}
+                      src={publicUrl(item.image)}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
