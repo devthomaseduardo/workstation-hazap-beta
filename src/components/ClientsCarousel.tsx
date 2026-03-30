@@ -48,7 +48,7 @@ const BrandStrip: FC<{ name: string; logo: string; href?: string }> = ({ name, l
         target="_blank"
         rel="noopener noreferrer"
         className={className}
-        aria-label={`${name} — site do cliente (abre em nova aba)`}
+        aria-label={`${name}: site do cliente (abre em nova aba)`}
         whileHover={{ opacity: 1 }}
       >
         {inner}
@@ -82,7 +82,7 @@ const ClientsCarousel = () => {
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-zinc-500 sm:mt-3 sm:text-sm">
             {clients.subtitle?.trim() ||
-              "Marcas e operações reais — ritmo calmo para conseguir ler cada nome."}
+              "Marcas e operações reais, com ritmo calmo para conseguir ler cada nome."}
           </p>
         </motion.div>
       </div>

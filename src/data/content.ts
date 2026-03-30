@@ -37,7 +37,7 @@ export const hazapContent = {
     title: "Faculdades e instituições",
     titleAccent: "parcerias e referências",
     subtitle:
-      "Fundações de fomento, universidades e órgãos institucionais — mesma lista em destaque na landing.",
+      "Fundações de fomento, universidades e órgãos institucionais. Mesma lista em destaque na landing.",
     institutions: [
       {
         id: "cnpq",

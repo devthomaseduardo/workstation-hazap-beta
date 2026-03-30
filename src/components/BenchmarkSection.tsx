@@ -117,7 +117,7 @@ const benchmarkScenarios = [
         label: "Render final",
         baseline: "Minutos preciosos por frame",
         recommended: "Segundos para entrega final",
-        gain: "−85%",
+        gain: "-85%",
         icon: Zap,
       },
     ] satisfies Metric[],

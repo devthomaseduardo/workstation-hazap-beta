@@ -209,7 +209,7 @@ const AcademicAuthoritySection = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group/inst flex min-h-[4.25rem] cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/5 bg-black/30 px-2 py-2 transition-colors hover:border-[#FF5A00]/30 hover:bg-black/45 sm:min-h-[4.375rem] sm:gap-2.5 sm:px-2.5 sm:py-2"
-                      aria-label={`${inst.name} — abrir site em nova aba`}
+                      aria-label={`${inst.name}: abrir site em nova aba`}
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
                         <div

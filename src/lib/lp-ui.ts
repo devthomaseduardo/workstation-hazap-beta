@@ -35,7 +35,7 @@ export function lpPrimaryCtaClass(opts?: { fullWidth?: boolean; density?: LpCtaD
   return cn(
     primaryBase,
     density === "nav"
-      ? "min-h-[44px] rounded-xl px-3.5 text-[11px] sm:px-4 sm:text-xs md:text-[13px]"
+      ? "h-9 min-h-0 rounded-lg px-3 py-0 text-[11px] font-semibold sm:px-3.5 sm:text-xs"
       : "min-h-[44px] rounded-xl px-4 text-[13px] sm:rounded-2xl sm:px-6 sm:text-sm md:px-8 md:text-base",
     fullWidth && "w-full sm:w-auto",
   );

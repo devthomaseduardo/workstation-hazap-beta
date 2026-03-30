@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, servida em subpasta (**`/workstation/`** por defeito — ex.: `hazap.com.br/workstation/`), com `BrowserRouter`, tema escuro e integração com WhatsApp.
+Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, servida em subpasta (**`/workstation/`** por defeito; exemplo: `hazap.com.br/workstation/`), com `BrowserRouter`, tema escuro e integração com WhatsApp.
 
 **Deploy:** ver o guia passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md) (zip de `dist/`, fallback para `index.html`, variável `VITE_BASE_PATH`).
 

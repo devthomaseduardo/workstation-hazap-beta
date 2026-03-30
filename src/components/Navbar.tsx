@@ -43,33 +43,33 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed left-1/2 top-3 z-50 w-[min(95vw,56rem)] max-w-[100%] -translate-x-1/2 rounded-full border border-white/10 bg-[#050505]/60 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out will-change-transform sm:top-4 ${
+      className={`fixed left-1/2 top-2 z-50 w-[min(92vw,44rem)] max-w-[100%] -translate-x-1/2 rounded-full border border-white/10 bg-[#050505]/60 shadow-lg backdrop-blur-xl transition-all duration-300 ease-out will-change-transform sm:top-3 ${
         hidden ? "pointer-events-none -translate-y-[150%]" : "translate-y-0"
       }`}
     >
-      <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-6">
-        <a href={import.meta.env.BASE_URL} className="flex items-center">
-          <img src={publicUrl("/logos/logo-hazap-nova.png")} alt="Hazap" className="h-10 w-auto" />
+      <div className="flex h-11 items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-4">
+        <a href={import.meta.env.BASE_URL} className="flex shrink-0 items-center">
+          <img src={publicUrl("/logos/logo-hazap-nova.png")} alt="Hazap" className="h-7 w-auto sm:h-8" />
         </a>
 
-        <div className="hidden items-center justify-center gap-8 md:flex">
+        <div className="hidden items-center justify-center gap-3 md:flex lg:gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap text-[13px] font-medium text-white/60 transition-colors hover:text-white"
+              className="whitespace-nowrap text-[11px] font-medium text-white/60 transition-colors hover:text-white lg:text-[12px]"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center md:flex">
           <a
             href={WHATSAPP_NAVBAR_URL}
             className={cn(
               lpPrimaryCtaClass({ fullWidth: false, density: "nav" }),
-              "hover:scale-105 active:scale-95",
+              "hover:scale-[1.03] active:scale-[0.98]",
             )}
           >
             Falar com especialista agora
@@ -93,15 +93,15 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden rounded-b-[2rem] bg-[#050505]/90 md:hidden"
+            className="overflow-hidden rounded-b-3xl bg-[#050505]/90 md:hidden"
           >
-            <div className="flex flex-col gap-1 p-4 sm:p-6">
+            <div className="flex flex-col gap-0.5 p-3 sm:p-4">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[48px] items-center rounded-xl px-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                  className="flex min-h-[44px] items-center rounded-lg px-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {link.label}
                 </a>

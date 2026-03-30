@@ -15,7 +15,7 @@ Tudo o que importa para o caminho público está ligado ao **`base`** do Vite (v
    npm run build
    ```
 
-2. O resultado fica na pasta **`dist/`**. É **esta pasta** (ou o seu conteúdo compactado) que deve ir para o servidor — **não** o zip do repositório inteiro com `node_modules` e código-fonte, a menos que o painel peça explicitamente o projeto completo para CI.
+2. O resultado fica na pasta **`dist/`**. É **esta pasta** (ou o seu conteúdo compactado) que deve ir para o servidor: **não** o zip do repositório inteiro com `node_modules` e código-fonte, a menos que o painel peça explicitamente o projeto completo para CI.
 
 3. No painel de hospedagem, o diretório público deste site deve corresponder à URL **`/workstation/`**:
    - Ou envia o **conteúdo** de `dist/` para a pasta que o servidor expõe como `/workstation/`;

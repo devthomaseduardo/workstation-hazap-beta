@@ -154,7 +154,7 @@ const ReviewCard = ({
 const socialProofStats = [
   { value: "+120", label: "workstations entregues" },
   { value: "+30", label: "empresas atendidas" },
-  { value: "–40%", label: "no tempo médio de render" },
+  { value: "-40%", label: "no tempo médio de render" },
   { value: "98%", label: "uptime nos primeiros 3 meses" },
 ];
 
