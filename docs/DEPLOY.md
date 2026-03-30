@@ -1,8 +1,28 @@
 # Deploy da landing Workstation Hazap
 
-Este projeto é uma **SPA (Single Page Application)** feita com **Vite + React**. Em produção ele fica numa **subpasta do domínio**, no mesmo estilo de `hazap.com.br/vendas`: o endereço público previsto é **`https://hazap.com.br/workstation/`**.
+Este projeto é uma **SPA** (**Vite + React**). O caminho público vem do **`base`** do Vite (`import.meta.env.BASE_URL`): assets, links internos e `BrowserRouter`.
 
-Tudo o que importa para o caminho público está ligado ao **`base`** do Vite (ver comentários em `vite.config.ts`). Esse valor vira `import.meta.env.BASE_URL` no código (assets em `public/`, links para `/whatsapp`, `BrowserRouter`).
+## Vercel (raiz do domínio)
+
+O build **por defeito** usa **`base: "/"`**, adequado a `https://teu-projeto.vercel.app/` ou domínio custom na raiz. **Não** envies `VITE_BASE_PATH=workstation` nesse caso: o HTML referenciaria `/workstation/assets/...` enquanto a Vercel serve ficheiros em `/assets/...`, o JS não carregava e a página ficava **em branco**.
+
+1. Liga o repositório na Vercel (Framework Preset: **Vite**, Output: **`dist`**).
+2. Garante que **não** há variável de ambiente `VITE_BASE_PATH` definida para builds na raiz (ou deixa vazia).
+3. O ficheiro **`vercel.json`** já inclui **rewrites** para entregar `index.html` nas rotas da SPA (o pedido continua a servir ficheiros estáticos existentes em `dist/` primeiro).
+
+**Subpasta só na Vercel:** não é o caso típico; se um dia precisares de `dominio.com/workstation` na mesma app, define `VITE_BASE_PATH=workstation` e configura o projeto para publicar essa app nesse caminho (ou usa outro projeto / reverse proxy).
+
+---
+
+## Subpasta no domínio próprio (ex.: `hazap.com.br/workstation/`)
+
+Quando o site **não** está na raiz, o endereço pode ser **`https://hazap.com.br/workstation/`**. Aí o build deve ser:
+
+```bash
+VITE_BASE_PATH=workstation npm run build
+```
+
+(Ou define `VITE_BASE_PATH=workstation` no painel de CI / hospedagem.)
 
 ---
 
@@ -86,11 +106,11 @@ O `vite.config.ts` normaliza o valor para `/vendas/`. Confirma no `dist/index.ht
 
 ## Desenvolvimento local
 
-Com a configuração atual, o **`base`** padrão é `/workstation/`. Abre:
+Com o **`base`** padrão **`/`**, abre:
 
-`http://localhost:8080/workstation/`
+`http://localhost:8080/`
 
-(se a porta for outra, mantém o mesmo sufixo `/workstation/`.)
+Para testar como em subpasta: `VITE_BASE_PATH=workstation npm run dev` e abre `http://localhost:8080/workstation/`.
 
 ---
 

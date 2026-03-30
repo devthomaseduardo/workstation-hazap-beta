@@ -3,18 +3,19 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 /**
- * Caminho público onde o site fica no domínio (SPA em subpasta).
+ * Caminho público onde o site fica no domínio.
  *
- * Produção padrão: `https://hazap.com.br/workstation/` → base `/workstation/`.
- * O valor alimenta `import.meta.env.BASE_URL` (assets, links internos, React Router).
+ * - **Padrão (`VITE_BASE_PATH` vazio):** `base: "/"` — correto para Vercel,
+ *   `*.vercel.app` e site na raiz (evita página em branco por 404 em `/workstation/assets/*`).
+ * - **Subpasta** (ex.: `hazap.com.br/workstation/`): define `VITE_BASE_PATH=workstation`
+ *   no build (ou `vendas` → `/vendas/`).
  *
- * Outro caminho no build: `VITE_BASE_PATH=vendas npm run build` → `/vendas/`
- * (com ou sem barras; normalizamos para `/segmento/`).
+ * O valor alimenta `import.meta.env.BASE_URL` (assets, links, React Router `basename`).
  */
 function normalizeBasePath(raw: string | undefined): string {
-  if (raw == null || raw.trim() === "") return "/workstation/";
+  if (raw == null || raw.trim() === "") return "/";
   const inner = raw.trim().replace(/^\/+|\/+$/g, "");
-  return inner ? `/${inner}/` : "/workstation/";
+  return inner ? `/${inner}/` : "/";
 }
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH);

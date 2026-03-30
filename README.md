@@ -7,7 +7,7 @@
 
 Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, servida em subpasta (**`/workstation/`** por defeito; exemplo: `hazap.com.br/workstation/`), com `BrowserRouter`, tema escuro e integração com WhatsApp.
 
-**Deploy:** ver o guia passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md) (zip de `dist/`, fallback para `index.html`, variável `VITE_BASE_PATH`).
+**Deploy:** ver [`docs/DEPLOY.md`](docs/DEPLOY.md). **Vercel:** build por defeito na raiz (`base: /`); só uses `VITE_BASE_PATH=workstation` se publicares mesmo em subpasta.
 
 ## Propósito
 

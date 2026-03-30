@@ -37,7 +37,7 @@ Orquestra provedores globais:
 - **QueryClientProvider**: cliente TanStack Query para eventual busca de dados.
 - **TooltipProvider**: tooltips Radix.
 - **Toaster** / **Sonner**: notificações.
-- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (definido pelo `base` em `vite.config.ts`, por defeito `/workstation/`).
+- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (`vite.config.ts`: por defeito **`/`**; subpasta só com `VITE_BASE_PATH`).
 
 ### Rotas
 
@@ -47,7 +47,7 @@ Orquestra provedores globais:
 | `/whatsapp` | `pages/WhatsappRedirect.tsx` | Intermediário antes do WhatsApp |
 | `*` | `pages/NotFound.tsx` | 404 |
 
-URLs públicas ficam no formato `https://hazap.com.br/workstation/` e `https://hazap.com.br/workstation/whatsapp`. O servidor deve devolver `index.html` para rotas filhas (fallback SPA); ver `docs/DEPLOY.md`.
+Em deploy na raiz (ex.: Vercel), URLs como `/` e `/whatsapp`. Em subpasta, `BASE_URL` inclui o segmento (ex. `/workstation/`). O servidor deve devolver `index.html` nas rotas da SPA; ver `docs/DEPLOY.md`.
 
 ### Página inicial (`Index.tsx`)
 
@@ -75,7 +75,7 @@ Alguns módulos existem para reutilização ou evolução futura da página e **
 
 | Decisão | Motivo |
 |---------|--------|
-| **BrowserRouter + `base` Vite** | URLs limpas em subpasta (`/workstation/`); exige fallback para `index.html` no servidor (documentado em `docs/DEPLOY.md`). |
+| **BrowserRouter + `base` Vite** | Raiz (`/`) na Vercel por defeito; subpasta com `VITE_BASE_PATH`. Fallback `index.html` em `vercel.json` / painel. |
 | **Tema fixo escuro por padrão** | Alinhamento visual da marca na landing. |
 | **WhatsApp via rota interna** | Permite mensagem customizada por query `msg` e UX de espera antes de abrir o app. |
 
