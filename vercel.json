@@ -5,7 +5,35 @@
   "installCommand": "npm ci --legacy-peer-deps --include=dev",
   "rewrites": [
     {
-      "source": "/((?!assets/|logos/|pcs/|media/|software/|workstation/assets/|workstation/logos/|workstation/pcs/|workstation/media/|workstation/software/|favicon\\.ico|favicon\\.png|robots\\.txt|og-image\\.png|logo-hazap\\.png|workstation/favicon\\.ico|workstation/favicon\\.png|workstation/robots\\.txt|workstation/og-image\\.png|workstation/logo-hazap\\.png).*)",
+      "source": "/workstation/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/workstation/logos/(.*)",
+      "destination": "/logos/$1"
+    },
+    {
+      "source": "/workstation/pcs/(.*)",
+      "destination": "/pcs/$1"
+    },
+    {
+      "source": "/workstation/media/(.*)",
+      "destination": "/media/$1"
+    },
+    {
+      "source": "/workstation/software/(.*)",
+      "destination": "/software/$1"
+    },
+    {
+      "source": "/workstation/(favicon\\.ico|favicon\\.png|robots\\.txt|og-image\\.png|logo-hazap\\.png)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/workstation/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workstation/(.*)",
       "destination": "/index.html"
     }
   ],
