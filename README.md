@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, servida em subpasta (**`/workstation/`** por defeito; exemplo: `hazap.com.br/workstation/`), com `BrowserRouter`, tema escuro e integração com WhatsApp.
+Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end da landing page: uma SPA focada em conversão, com **`base` por defeito na raiz (`/`)** (ideal para Vercel) ou em subpasta se definires `VITE_BASE_PATH`, `BrowserRouter`, tema escuro e integração com WhatsApp.
 
 **Deploy:** ver [`docs/DEPLOY.md`](docs/DEPLOY.md). **Vercel:** build por defeito na raiz (`base: /`); só uses `VITE_BASE_PATH=workstation` se publicares mesmo em subpasta.
 
@@ -20,7 +20,7 @@ Apresentar a proposta de valor da Hazap (consultoria técnica, montagem sob medi
 | **Landing em página única** | Fluxo de seções otimizado para narrativa comercial (hero, decisão, profissões, diferenciais, dores, CTA, benchmark, depoimentos, FAQ, fechamento). |
 | **Navegação** | Barra fixa com âncoras (`#solucoes`, `#produtos`, `#trust`, `#faq`), menu mobile e ocultação ao scroll. |
 | **Tema** | Modo escuro padrão com `next-themes`, persistência em `localStorage` (`hazap-theme`). |
-| **WhatsApp** | URLs centralizadas em `src/lib/constants.ts` com mensagens por contexto; rota `/workstation/whatsapp` (relativa ao `base` do Vite) com contagem regressiva e redirecionamento para `wa.me`. |
+| **WhatsApp** | URLs em `src/lib/constants.ts`; rota `…/whatsapp` relativa a `import.meta.env.BASE_URL`. |
 | **Acessibilidade e SEO** | Metadados Open Graph e Twitter Card em `index.html`, `robots.txt`, conteúdo em português (pt-BR). |
 | **Animações** | Framer Motion em seções-chave; utilitários de animação em `src/lib/constants.ts` (`fadeUp`). |
 | **Componentes de apoio** | Biblioteca UI (Radix + shadcn), gráficos (Recharts), carrosséis (Embla), globo/mapa estilizado (`Globe3D`, `MapSection`) para reutilização em outras páginas. |
