@@ -37,7 +37,7 @@ Orquestra provedores globais:
 - **QueryClientProvider**: cliente TanStack Query para eventual busca de dados.
 - **TooltipProvider**: tooltips Radix.
 - **Toaster** / **Sonner**: notificações.
-- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL`: produção **`/workstation/`**, desenvolvimento **`/`**; override com `VITE_BASE_PATH`.
+- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (**`/workstation/`** por defeito; override com `VITE_BASE_PATH`).
 
 ### Rotas
 

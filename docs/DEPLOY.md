@@ -104,9 +104,9 @@ O `vite.config.ts` normaliza o valor para `/vendas/`. Confirma no `dist/index.ht
 
 ## Desenvolvimento local
 
-Com **`npm run dev`**, o **`base`** é **`/`** por defeito: abre **`http://localhost:8080/`**.
+Com **`npm run dev`**, o **`base`** é **`/workstation/`** (igual ao projeto vendas): abre **`http://localhost:8080/workstation/`**. Para desenvolver na raiz: **`VITE_BASE_PATH=/ npm run dev`**.
 
-Após **`npm run build`**, testa o bundle com **`npm run preview`** em **`http://localhost:4173/workstation/`** (build de produção usa `/workstation/`).
+Após **`npm run build`**, **`npm run preview`** em **`http://localhost:4173/workstation/`**.
 
 ---
 
