@@ -2,27 +2,25 @@
 
 Este projeto é uma **SPA** (**Vite + React**). O caminho público vem do **`base`** do Vite (`import.meta.env.BASE_URL`): assets, links internos e `BrowserRouter`.
 
-## Vercel (raiz do domínio)
+## Vercel + URL `hazap.com.br/workstation/`
 
-O build **por defeito** usa **`base: "/"`**, adequado a `https://teu-projeto.vercel.app/` ou domínio custom na raiz. **Não** envies `VITE_BASE_PATH=workstation` nesse caso: o HTML referenciaria `/workstation/assets/...` enquanto a Vercel serve ficheiros em `/assets/...`, o JS não carregava e a página ficava **em branco**.
+O **`vite build`** usa por defeito **`base: "/workstation/"`**. O HTML pede `/workstation/assets/...`, mas na Vercel os ficheiros ficam em **`/assets/...`** na raiz do `dist`. O **`vercel.json`**:
 
-1. Liga o repositório na Vercel (Framework Preset: **Vite**, Output: **`dist`**).
-2. Garante que **não** há variável de ambiente `VITE_BASE_PATH` definida para builds na raiz (ou deixa vazia).
-3. O ficheiro **`vercel.json`** usa um rewrite que **não** cobre `/assets/`, `/logos/`, etc., para o JavaScript e CSS **nunca** serem substituídos por `index.html` (evita o erro *Expected a JavaScript module… MIME type text/html*). O `index.html` em cache a pedir um chunk antigo (`index-XXXX.js` que já não existe) também provoca o mesmo sintoma: faz **redeploy** e **hard refresh** (ou purga de cache na Vercel).
+- Redireciona **`/`** → **`/workstation/`**.
+- **Reescreve** `/workstation/assets/*` → `/assets/*` (e o mesmo para `logos`, `pcs`, `media`, `software`, `favicon`, etc.).
+- Envia rotas SPA (`/workstation`, `/workstation/whatsapp`, …) para **`/index.html`**.
 
-**Subpasta só na Vercel:** não é o caso típico; se um dia precisares de `dominio.com/workstation` na mesma app, define `VITE_BASE_PATH=workstation` e configura o projeto para publicar essa app nesse caminho (ou usa outro projeto / reverse proxy).
+Liga o repo com framework **Vite** e output **`dist`**. Não precisas de `VITE_BASE_PATH` na Vercel para este modo.
+
+**Se o mesmo domínio tiver outra app na raiz** (ex.: site principal em `/` e só o tráfego `/workstation` aponta para este projecto), **remove** o `redirect` de `/` → `/workstation/` em `vercel.json` e trata o encaminhamento no proxy / hosting principal.
+
+**Raiz sem `/workstation` na URL** (ex.: `workstation.hazap.com.br` só para esta app): define na Vercel **`VITE_BASE_PATH=`** vazio ou **`/`** e remove/ajusta `redirects` + `rewrites` de `/workstation` nesse projeto.
 
 ---
 
-## Subpasta no domínio próprio (ex.: `hazap.com.br/workstation/`)
+## Build “clássico” em pasta no servidor
 
-Quando o site **não** está na raiz, o endereço pode ser **`https://hazap.com.br/workstation/`**. Aí o build deve ser:
-
-```bash
-VITE_BASE_PATH=workstation npm run build
-```
-
-(Ou define `VITE_BASE_PATH=workstation` no painel de CI / hospedagem.)
+O **`npm run build`** já gera paths `/workstation/...`. Copia o conteúdo de **`dist/`** para a pasta que o host expõe como **`/workstation/`** e configura fallback para `index.html`.
 
 ---
 
@@ -106,11 +104,9 @@ O `vite.config.ts` normaliza o valor para `/vendas/`. Confirma no `dist/index.ht
 
 ## Desenvolvimento local
 
-Com o **`base`** padrão **`/`**, abre:
+Com **`npm run dev`**, o **`base`** é **`/`** por defeito: abre **`http://localhost:8080/`**.
 
-`http://localhost:8080/`
-
-Para testar como em subpasta: `VITE_BASE_PATH=workstation npm run dev` e abre `http://localhost:8080/workstation/`.
+Após **`npm run build`**, testa o bundle com **`npm run preview`** em **`http://localhost:4173/workstation/`** (build de produção usa `/workstation/`).
 
 ---
 

@@ -3,19 +3,22 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 /**
- * Caminho público onde o site fica no domínio.
+ * Caminho público (`hazap.com.br/workstation/` no ar).
  *
- * - **Padrão (`VITE_BASE_PATH` vazio):** `base: "/"` — correto para Vercel,
- *   `*.vercel.app` e site na raiz (evita página em branco por 404 em `/workstation/assets/*`).
- * - **Subpasta** (ex.: `hazap.com.br/workstation/`): define `VITE_BASE_PATH=workstation`
- *   no build (ou `vendas` → `/vendas/`).
+ * - **Produção (`vite build`):** `base: "/workstation/"` por defeito (alinhado ao segmento do site).
+ * - **Desenvolvimento (`vite`):** `base: "/"` para abrires `http://localhost:8080/` sem subpasta.
+ * - **Override:** `VITE_BASE_PATH=` vazio ou `VITE_BASE_PATH=/` → raiz; `VITE_BASE_PATH=vendas` → `/vendas/`.
  *
- * O valor alimenta `import.meta.env.BASE_URL` (assets, links, React Router `basename`).
+ * Alimenta `import.meta.env.BASE_URL` e o `basename` do React Router.
  */
 function normalizeBasePath(raw: string | undefined): string {
-  if (raw == null || raw.trim() === "") return "/";
-  const inner = raw.trim().replace(/^\/+|\/+$/g, "");
-  return inner ? `/${inner}/` : "/";
+  if (raw !== undefined) {
+    const t = raw.trim();
+    if (t === "" || t === "/") return "/";
+    const inner = t.replace(/^\/+|\/+$/g, "");
+    return inner ? `/${inner}/` : "/";
+  }
+  return process.env.NODE_ENV === "production" ? "/workstation/" : "/";
 }
 
 const base = normalizeBasePath(process.env.VITE_BASE_PATH);

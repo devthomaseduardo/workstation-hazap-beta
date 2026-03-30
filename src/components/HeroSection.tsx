@@ -33,6 +33,9 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
+          <p className="mb-2 font-heading text-[11px] font-extrabold uppercase tracking-[0.28em] text-[#FF5A00] sm:mb-3 sm:text-xs">
+            Workstation <span className="text-white/35">·</span> Hazap
+          </p>
           <h1 className="font-heading text-[1.65rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white xs:text-[1.85rem] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem]">
             Sua operação não está lenta.{" "}
             <span className="gradient-text">Sua máquina está errada.</span>

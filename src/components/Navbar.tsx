@@ -48,8 +48,14 @@ const Navbar = () => {
       }`}
     >
       <div className="flex h-11 items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-4">
-        <a href={import.meta.env.BASE_URL} className="flex shrink-0 items-center">
+        <a
+          href={import.meta.env.BASE_URL}
+          className="flex min-w-0 shrink-0 items-center gap-2"
+        >
           <img src={publicUrl("/logos/logo-hazap-nova.png")} alt="Hazap" className="h-7 w-auto sm:h-8" />
+          <span className="hidden font-heading text-[11px] font-extrabold uppercase tracking-[0.12em] text-white/90 sm:inline lg:text-xs">
+            Workstation
+          </span>
         </a>
 
         <div className="hidden items-center justify-center gap-3 md:flex lg:gap-4">

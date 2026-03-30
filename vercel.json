@@ -3,15 +3,29 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install --legacy-peer-deps",
+  "redirects": [{ "source": "/", "destination": "/workstation/", "permanent": false }],
   "rewrites": [
-    {
-      "source": "/((?!assets/|logos/|pcs/|media/|software/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/workstation/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/workstation/logos/:path*", "destination": "/logos/:path*" },
+    { "source": "/workstation/pcs/:path*", "destination": "/pcs/:path*" },
+    { "source": "/workstation/media/:path*", "destination": "/media/:path*" },
+    { "source": "/workstation/software/:path*", "destination": "/software/:path*" },
+    { "source": "/workstation/favicon.png", "destination": "/favicon.png" },
+    { "source": "/workstation/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/workstation/og-image.png", "destination": "/og-image.png" },
+    { "source": "/workstation/robots.txt", "destination": "/robots.txt" },
+    { "source": "/workstation/logo-hazap.png", "destination": "/logo-hazap.png" },
+    { "source": "/workstation", "destination": "/index.html" },
+    { "source": "/workstation/", "destination": "/index.html" },
+    { "source": "/workstation/:path*", "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/workstation/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
