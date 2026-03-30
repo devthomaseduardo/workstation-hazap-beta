@@ -1,119 +1,84 @@
-# Deploy da landing Workstation Hazap
+# Deploy: Vercel (demo) + painel com subpasta `/workstation/`
 
-Este projeto é uma **SPA** (**Vite + React**). O caminho público vem do **`base`** do Vite (`import.meta.env.BASE_URL`): assets, links internos e `BrowserRouter`.
+## Resumo rápido
 
-## Vercel + URL `hazap.com.br/workstation/`
+| Onde vai o site | Comando | URL típica |
+|----------------|---------|------------|
+| **Vercel** (mostrar ao cliente) | `npm run build` (padrão no Git) | `https://teu-projeto.vercel.app/` |
+| **Roasty / hazap.com.br/workstation/** | `npm run build:subpath` | `https://hazap.com.br/workstation/` |
 
-O **`vite build`** usa por defeito **`base: "/workstation/"`**. O HTML pede `/workstation/assets/...`, mas na Vercel os ficheiros ficam em **`/assets/...`** na raiz do `dist`. O **`vercel.json`**:
+O **`npm run build`** usa **`base: "/"`**. Os ficheiros em `dist/` referenciam `/assets/...` e `/favicon.png`: a Vercel serve isso diretamente, sem `/workstation` no caminho.
 
-- Redireciona **`/`** → **`/workstation/`**.
-- **Reescreve** `/workstation/assets/*` → `/assets/*` (e o mesmo para `logos`, `pcs`, `media`, `software`, `favicon`, etc.).
-- Envia rotas SPA (`/workstation`, `/workstation/whatsapp`, …) para **`/index.html`**.
-
-Liga o repo com framework **Vite** e output **`dist`**. Não precisas de `VITE_BASE_PATH` na Vercel para este modo.
-
-**Se o mesmo domínio tiver outra app na raiz** (ex.: site principal em `/` e só o tráfego `/workstation` aponta para este projecto), **remove** o `redirect` de `/` → `/workstation/` em `vercel.json` e trata o encaminhamento no proxy / hosting principal.
-
-**Raiz sem `/workstation` na URL** (ex.: `workstation.hazap.com.br` só para esta app): define na Vercel **`VITE_BASE_PATH=`** vazio ou **`/`** e remove/ajusta `redirects` + `rewrites` de `/workstation` nesse projeto.
+Para **subpasta no domínio**, o HTML tem de pedir `/workstation/assets/...`: usa **`npm run build:subpath`** antes de compactar o `dist/` e enviar para o painel.
 
 ---
 
-## Build “clássico” em pasta no servidor
+## Vercel (recomendado para o cliente)
 
-O **`npm run build`** já gera paths `/workstation/...`. Copia o conteúdo de **`dist/`** para a pasta que o host expõe como **`/workstation/`** e configura fallback para `index.html`.
+1. Liga o repositório; **Framework**: Vite; **Output**: `dist`.
+2. **Build Command:** `npm run build` (já é o default).
+3. **Não** defines `VITE_BASE_PATH=workstation` nas variáveis de ambiente da Vercel (isso forçaria paths `/workstation/...` num deploy que está na **raiz** do `*.vercel.app` e voltaria a dar **404** ou MIME errado).
+4. O **`vercel.json`** só faz fallback da SPA: pedidos que **não** são `assets/`, `logos/`, `pcs/`, `media/` ou `software/` vão para `index.html`.
+5. Depois de cada alteração: faz **Redeploy**. Se ainda vês versão antiga: **Deployments → … → Redeploy** e, no browser, **hard refresh** (Ctrl+Shift+R) ou janela anónima.
+
+### Erro “MIME type text/html” no `.js`
+
+Quase sempre: **HTML em cache** a apontar para um `index-XXXX.js` antigo que já não existe. Redeploy + limpar cache.
 
 ---
 
-## O que enviar para o painel (zip)
+## Painel Roasty (subpasta `/workstation/`)
 
-1. No computador, na raiz do repositório, gere apenas os ficheiros estáticos:
+1. Na máquina local:
 
    ```bash
    npm ci
-   npm run build
+   npm run build:subpath
    ```
 
-2. O resultado fica na pasta **`dist/`**. É **esta pasta** (ou o seu conteúdo compactado) que deve ir para o servidor: **não** o zip do repositório inteiro com `node_modules` e código-fonte, a menos que o painel peça explicitamente o projeto completo para CI.
+2. Compacta **o conteúdo** de **`dist/`** (ficheiros na raiz do zip, não a pasta `dist` vazia por cima).
 
-3. No painel de hospedagem, o diretório público deste site deve corresponder à URL **`/workstation/`**:
-   - Ou envia o **conteúdo** de `dist/` para a pasta que o servidor expõe como `/workstation/`;
-   - Ou compactas `dist/*` num zip chamado, por exemplo, `workstation-dist.zip`, e indicas no painel que o documento raiz da app é essa extração dentro de `workstation`.
+3. No painel, coloca esses ficheiros na pasta pública que o host expõe como **`/workstation/`**.
 
----
-
-## URL e rotas
-
-- **Página principal:** `https://hazap.com.br/workstation/`  
-- **Intermediário WhatsApp (contagem + redirecionamento):** `https://hazap.com.br/workstation/whatsapp?msg=...`
-
-O router deixa de usar **`#`** (hash). As rotas são **normais** (`/workstation`, `/workstation/whatsapp`), o que facilita partilhar links e configurar o painel.
-
----
-
-## Regra obrigatória no servidor: “fallback” para `index.html`
-
-Ao recarregar ou abrir diretamente uma rota como `/workstation/whatsapp`, o servidor pede esse caminho a um ficheiro. **Esse ficheiro não existe** (só existe `index.html` na raiz da app). É preciso dizer ao servidor:
-
-> “Para qualquer pedido sob `/workstation/` que não seja um ficheiro real, devolve **`/workstation/index.html`**.”
-
-Assim o **React Router** trata da rota no cliente.
-
-Se o painel tiver opção do tipo **“SPA fallback”**, **“rewrite to index.html”** ou **“Angular/React hashless”**, ativa para o diretório `/workstation/`.
-
-### Apache (`.htaccess` dentro da pasta publicada da app)
-
-Coloca um `.htaccess` ao lado de `index.html` **dentro** da pasta equivalente a `dist/` (se o teu hosting permitir):
-
-```apache
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /workstation/
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /workstation/index.html [L]
-</IfModule>
-```
-
-Ajusta `RewriteBase` e a última linha se o segmento não for `workstation`.
-
-### Nginx (referência)
-
-```nginx
-location /workstation/ {
-  alias /var/www/hazap/workstation/;
-  try_files $uri $uri/ /workstation/index.html;
-}
-```
-
-(Ajusta o caminho do `alias` ao servidor real.)
-
----
-
-## Outro segmento em vez de `workstation`
-
-Para publicar noutro caminho (ex.: `/vendas/`):
-
-```bash
-VITE_BASE_PATH=vendas npm run build
-```
-
-O `vite.config.ts` normaliza o valor para `/vendas/`. Confirma no `dist/index.html` que os scripts começam por `/vendas/assets/...`.
+4. Configura **fallback SPA** nesse caminho: qualquer rota tipo `/workstation/whatsapp` deve servir o mesmo `index.html` (o React Router trata no cliente).
 
 ---
 
 ## Desenvolvimento local
 
-Com **`npm run dev`**, o **`base`** é **`/workstation/`** (igual ao projeto vendas): abre **`http://localhost:8080/workstation/`**. Para desenvolver na raiz: **`VITE_BASE_PATH=/ npm run dev`**.
-
-Após **`npm run build`**, **`npm run preview`** em **`http://localhost:4173/workstation/`**.
+- **`npm run dev`** → **`http://localhost:8080/`** (base `/`).
+- **`npm run dev:subpath`** → **`http://localhost:8080/workstation/`** (testar build de subpasta).
+- **`npm run preview`** após `npm run build` → **`http://localhost:4173/`**.
 
 ---
 
-## Checklist rápido
+## Variável `VITE_BASE_PATH` (avançado)
+
+- **Não definir** ou **`/`** → `base: "/"`.
+- **`workstation`** → `base: "/workstation/"` (igual a `build:subpath`).
+
+No Windows (cmd), antes do zip para Roasty:
+
+```bat
+set VITE_BASE_PATH=workstation&& npm run build
+```
+
+---
+
+## Outro segmento (ex.: `/vendas/`)
+
+```bash
+VITE_BASE_PATH=vendas npm run build
+```
+
+Confirma no `dist/index.html` que os `script` começam por `/vendas/assets/...`.
+
+---
+
+## Checklist antes de enviar ao cliente
 
 - [ ] `npm run build` sem erros  
-- [ ] Conteúdo de `dist/` na pasta correta do painel para a URL `/workstation/`  
-- [ ] Fallback/`try_files` para `index.html` em todas as rotas filhas  
-- [ ] Testar: abrir `.../workstation/`, `.../workstation/whatsapp`, recarregar nessas URLs, imagens e vídeo a carregar  
-- [ ] Colocar `og-image.png` em `public/` para bater com `https://hazap.com.br/workstation/og-image.png` (meta tags em `index.html`)
+- [ ] Na Vercel: sem `VITE_BASE_PATH` a forçar subpasta  
+- [ ] Abrir o URL de produção, `/` e `/whatsapp`, recarregar (sem 404)  
+- [ ] Imagens e vídeo a carregar (rede → sem 404 em `/assets/`, `/logos/`, …)  
+- [ ] Para Roasty: usaste **`build:subpath`** e não o build normal  

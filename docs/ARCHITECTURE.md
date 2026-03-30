@@ -37,7 +37,7 @@ Orquestra provedores globais:
 - **QueryClientProvider**: cliente TanStack Query para eventual busca de dados.
 - **TooltipProvider**: tooltips Radix.
 - **Toaster** / **Sonner**: notificações.
-- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (**`/workstation/`** por defeito; override com `VITE_BASE_PATH`).
+- **BrowserRouter** com `basename` derivado de `import.meta.env.BASE_URL` (por defeito **`/`**; **`/workstation`** com `build:subpath` ou `VITE_BASE_PATH=workstation`).
 
 ### Rotas
 
@@ -47,7 +47,7 @@ Orquestra provedores globais:
 | `/whatsapp` | `pages/WhatsappRedirect.tsx` | Intermediário antes do WhatsApp |
 | `*` | `pages/NotFound.tsx` | 404 |
 
-URL pública típica: `hazap.com.br/workstation/` (e `/workstation/whatsapp`). Na Vercel, `vercel.json` mapeia esse prefixo para os ficheiros em `dist/`; ver `docs/DEPLOY.md`.
+Vercel (build normal): `https://projeto.vercel.app/` e `/whatsapp`. Subpasta no domínio: build com `VITE_BASE_PATH=workstation`; ver `docs/DEPLOY.md`.
 
 ### Página inicial (`Index.tsx`)
 
@@ -75,7 +75,7 @@ Alguns módulos existem para reutilização ou evolução futura da página e **
 
 | Decisão | Motivo |
 |---------|--------|
-| **BrowserRouter + `base` Vite** | Raiz (`/`) na Vercel por defeito; subpasta com `VITE_BASE_PATH`. Fallback `index.html` em `vercel.json` / painel. |
+| **BrowserRouter + `base` Vite** | Raiz na Vercel (`npm run build`); subpasta com `npm run build:subpath`. Fallback SPA em `vercel.json`. |
 | **Tema fixo escuro por padrão** | Alinhamento visual da marca na landing. |
 | **WhatsApp via rota interna** | Permite mensagem customizada por query `msg` e UX de espera antes de abrir o app. |
 

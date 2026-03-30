@@ -26,7 +26,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:subpath": "VITE_BASE_PATH=workstation vite",
     "build": "vite build",
+    "build:subpath": "VITE_BASE_PATH=workstation vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

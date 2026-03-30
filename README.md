@@ -5,9 +5,12 @@
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório contém o front-end **Workstation Hazap** (`hazap.com.br/workstation`): SPA com `BrowserRouter`, **`vite build`** em **`/workstation/`** (em dev usa **`/`** em `localhost:8080`).
+Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório é a landing **Workstation Hazap** (SPA React + Vite + `BrowserRouter`).
 
-**Deploy (Vercel + subpasta):** [`docs/DEPLOY.md`](docs/DEPLOY.md) — `vercel.json` com redirects/rewrites para `/workstation`. Para publicar na raiz sem segmento, define `VITE_BASE_PATH=` vazio no build.
+- **Vercel / demo:** `npm run build` → site na **raiz** do domínio (`/`).  
+- **Subpasta** (`hazap.com.br/workstation/`, zip Roasty): `npm run build:subpath`.
+
+Guia completo: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Propósito
 
