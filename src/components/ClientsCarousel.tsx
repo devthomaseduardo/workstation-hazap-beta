@@ -11,31 +11,49 @@ function repeatItems<T>(items: T[], times: number): T[] {
   return Array.from({ length: times }, () => items).flat();
 }
 
-const SegmentPill: FC<{ name: string; logo: string }> = ({ name, logo }) => (
-  <motion.div
-    whileHover={{ y: -2 }}
-    className={cn(
-      "group relative mx-1 flex h-11 w-[220px] shrink-0 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white/90 px-4 shadow-sm transition-all duration-300 sm:mx-1.5 sm:h-14 sm:w-[260px] sm:px-5",
-      "hover:border-primary/35 hover:shadow-md",
-    )}
-  >
-    {logo ? (
-      <img
-        src={logo}
-        alt={name}
-        title={name}
-        className="max-h-6 w-auto max-w-[90%] object-contain opacity-45 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-8"
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-      />
-    ) : (
-      <span className="text-center text-[10px] font-bold uppercase leading-snug tracking-[0.12em] text-zinc-500 transition-colors duration-300 group-hover:text-zinc-900 sm:text-[11px] sm:tracking-[0.14em]">
-        {name}
-      </span>
-    )}
-  </motion.div>
+const pillClassName = cn(
+  "group relative mx-1 flex h-11 w-[220px] shrink-0 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white/90 px-4 shadow-sm transition-all duration-300 sm:mx-1.5 sm:h-14 sm:w-[260px] sm:px-5",
+  "hover:border-primary/35 hover:shadow-md",
 );
+
+const SegmentPill: FC<{ name: string; logo: string; href?: string }> = ({ name, logo, href }) => {
+  const inner = logo ? (
+    <img
+      src={logo}
+      alt={name}
+      title={name}
+      className="max-h-6 w-auto max-w-[90%] object-contain opacity-45 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-8"
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+    />
+  ) : (
+    <span className="text-center text-[10px] font-bold uppercase leading-snug tracking-[0.12em] text-zinc-500 transition-colors duration-300 group-hover:text-zinc-900 sm:text-[11px] sm:tracking-[0.14em]">
+      {name}
+    </span>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        whileHover={{ y: -2 }}
+        className={pillClassName}
+        aria-label={`${name} (abre site em nova aba)`}
+      >
+        {inner}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div whileHover={{ y: -2 }} className={pillClassName}>
+      {inner}
+    </motion.div>
+  );
+};
 
 const ClientsCarousel = () => {
   const { clients } = hazapContent;
@@ -69,12 +87,12 @@ const ClientsCarousel = () => {
       <div className="relative space-y-3 overflow-hidden sm:space-y-4">
         <Marquee pauseOnHover className="[--duration:22s] [--gap:0]">
           {firstTrack.map((b, i) => (
-            <SegmentPill key={`m1-${b.id}-${i}`} name={b.name} logo={b.logo} />
+            <SegmentPill key={`m1-${b.id}-${i}`} name={b.name} logo={b.logo} href={b.href} />
           ))}
         </Marquee>
         <Marquee reverse pauseOnHover className="[--duration:22s] [--gap:0]">
           {secondTrack.map((b, i) => (
-            <SegmentPill key={`m2-${b.id}-${i}`} name={b.name} logo={b.logo} />
+            <SegmentPill key={`m2-${b.id}-${i}`} name={b.name} logo={b.logo} href={b.href} />
           ))}
         </Marquee>
         <div className={cn("pointer-events-none absolute inset-y-0 left-0 z-10 w-20 sm:w-28", LP_GRADIENT_MARQUEE_L)} />

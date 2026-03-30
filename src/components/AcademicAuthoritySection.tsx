@@ -15,12 +15,72 @@ const academicData = {
     { label: "Ensino", value: "Técnico e superior", icon: Users },
   ] satisfies { label: string; value: string; icon: LucideIcon }[],
   eyebrow: "Autoridade acadêmica",
-  title: "Educação & tecnologia",
-  subtitle: "Estruturamos ambientes de alta performance que preparam os profissionais do futuro.",
+  title: "Faculdades e instituições",
+  subtitle: "Fundações de fomento, universidades e parcerias institucionais ligadas à nossa atuação.",
   institutions: [
-    { id: 1, shortName: "USP", name: "Universidade de São Paulo", department: "Poli-USP", year: "2013" },
-    { id: 2, shortName: "UNESP", name: "Univ. Estadual Paulista", department: "Engenharia", year: "2015" },
-    { id: 3, shortName: "MACK", name: "Mackenzie", department: "Arquitetura", year: "2018" },
+    {
+      id: 1,
+      shortName: "CNPQ",
+      name: "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+      detail: "Órgão federal · Pesquisa",
+      href: "https://www.gov.br/cnpq/pt-br",
+    },
+    {
+      id: 2,
+      shortName: "FAPES",
+      name: "Fundação de Amparo à Pesquisa do Espírito Santo",
+      detail: "Fomento · Espírito Santo",
+      href: "https://fapes.es.gov.br/",
+    },
+    {
+      id: 3,
+      shortName: "FAPESP",
+      name: "Fundação de Amparo à Pesquisa do Estado de São Paulo",
+      detail: "Fomento · São Paulo",
+      href: "https://fapesp.br/",
+    },
+    {
+      id: 4,
+      shortName: "FUNCAMP",
+      name: "Fundação Universitária de Desenvolvimento da Unicamp",
+      detail: "Apoio institucional · UNICAMP",
+      href: "https://www.funcamp.unicamp.br/portal",
+    },
+    {
+      id: 5,
+      shortName: "FEPAF",
+      name: "Fundação de Estudos e Pesquisas Agrícolas e Florestais",
+      detail: "Pesquisa agrícola e florestal · SP",
+      href: "https://www.fepaf.org.br/",
+    },
+    {
+      id: 6,
+      shortName: "UFES",
+      name: "Universidade Federal do Espírito Santo",
+      detail: "Universidade federal",
+      href: "https://www.ufes.br/",
+    },
+    {
+      id: 7,
+      shortName: "UNESP",
+      name: "Universidade Estadual Paulista",
+      detail: "Universidade estadual · SP",
+      href: "https://www2.unesp.br/",
+    },
+    {
+      id: 8,
+      shortName: "UNICAMP",
+      name: "Universidade Estadual de Campinas",
+      detail: "Universidade estadual · SP",
+      href: "https://www.unicamp.br/",
+    },
+    {
+      id: 9,
+      shortName: "UFMG",
+      name: "Universidade Federal de Minas Gerais",
+      detail: "Universidade federal · MG",
+      href: "https://www.ufmg.br/",
+    },
   ],
   ctaLine: "Sua instituição precisa de mais performance?",
   ctaLabel: "Consultar especialista",
@@ -117,13 +177,17 @@ const AcademicAuthoritySection = () => {
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col gap-2.5 sm:gap-3">
+            <div className="flex max-h-[min(62vh,520px)] flex-1 flex-col gap-2.5 overflow-y-auto overflow-x-hidden pr-1 sm:max-h-[min(58vh,560px)] sm:gap-3 sm:pr-2">
               {a.institutions.map((inst) => (
-                <motion.div
+                <motion.a
                   key={inst.id}
+                  href={inst.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ x: 2 }}
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                  className="group/inst flex cursor-default items-center justify-between gap-3 rounded-2xl border border-white/5 bg-black/25 p-3 transition-colors hover:border-white/10 sm:gap-4 sm:p-4"
+                  className="group/inst flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/5 bg-black/25 p-3 transition-colors hover:border-[#FF5A00]/25 hover:bg-black/35 sm:gap-4 sm:p-4"
+                  aria-label={`${inst.name} — abrir site em nova aba`}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/40 shadow-inner sm:h-11 sm:w-11">
@@ -134,21 +198,19 @@ const AcademicAuthoritySection = () => {
                         {inst.name}
                       </p>
                       <p className="mt-0.5 text-[9px] uppercase leading-snug tracking-wider text-white/35 sm:text-[10px] sm:tracking-widest">
-                        <span className="font-normal">{inst.department}</span>
-                        <span className="text-white/25"> · </span>
-                        <span className="tabular-nums text-white/30">{inst.year}</span>
+                        {inst.detail}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/15" aria-hidden />
-                </motion.div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/15 transition-colors group-hover/inst:text-[#FF5A00]/70" aria-hidden />
+                </motion.a>
               ))}
             </div>
 
             <div className="mt-6 sm:mt-7">
               <div className="flex flex-col gap-1.5 text-[9px] font-medium uppercase tracking-wider text-white/28 sm:flex-row sm:items-center sm:justify-between sm:text-[10px] sm:tracking-widest">
-                <span>Parcerias acadêmicas em atualização</span>
-                <span className="tabular-nums text-white/35">Brasil · Sudeste</span>
+                <span>Links oficiais das instituições</span>
+                <span className="tabular-nums text-white/35">Brasil</span>
               </div>
             </div>
           </motion.div>
