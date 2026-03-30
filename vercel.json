@@ -5,7 +5,7 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     {
-      "source": "/((?!assets/|logos/|pcs/|media/|software/).*)",
+      "source": "/((?!assets/|logos/|pcs/|media/|software/|favicon\\.ico|favicon\\.png|robots\\.txt|og-image\\.png|logo-hazap\\.png).*)",
       "destination": "/index.html"
     }
   ],
