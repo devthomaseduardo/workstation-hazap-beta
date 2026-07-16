@@ -4,6 +4,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+<img src="https://komarev.com/ghpvc/?username=devthomaseduardo&repo=workstation-hazap-beta&color=orange" alt="Repository Views" />
 
 Site institucional da [Hazap](https://hazap.com.br): workstations personalizadas de alta performance para arquitetura, engenharia, inteligência artificial e desenvolvimento de software. Este repositório é a landing **Workstation Hazap** (SPA React + Vite + `BrowserRouter`).
 
@@ -88,3 +89,11 @@ O servidor de desenvolvimento usa a porta **8080** (ver `vite.config.ts`).
 ## Licença
 
 Projeto privado: uso restrito à organização Hazap.
+
+---
+
+> **📊 Visualizações deste repositório**  
+> O badge acima mostra o número de visualizações únicas deste README (atualizado automaticamente via [komarev.com](https://komarev.com/ghpvc)).  
+> Obrigado pela visita! Se o projeto te inspirou, considere deixar uma estrela ⭐️.
+
+**Padrão aplicado em todos os repositórios de Thomas Eduardo.**
